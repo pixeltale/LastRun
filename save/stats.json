@@ -1,17 +1,15 @@
 {
-  "playtime": 5037.17,
+  "playtime": 0,
   "modes": {
     "training": {
       "playtime": 0,
       "clear": 0
     },
-    "netplayversus": {
-      "playtime": 5037.17,
-      "clear": 357
-    ,"clearcount":{"eden":254,"gash":64,"stat":39}}
-  ,"versus":{"playtime":0,"clear":2,"clearcount":{"eden":2}},"freebattle":{"playtime":0,"clear":1,"clearcount":{"eden":1}}}
-}arcount": {
-        "eden": 1
+    "freebattle": {
+      "playtime": 0,
+      "clear": 4,
+      "clearcount": {
+        "eden": 4
       }
     }
   }

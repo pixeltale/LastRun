@@ -7,29 +7,16 @@ Section 1: Ikemen GO (MIT)
 MIT License
 
 Copyright (c) 2016 Suehiro
-Copyright (c) 2018 K4thos
-Copyright (c) 2018 ShinLucho
-Copyright (c) 2018 NeatUnsou
-Copyright (c) 2019 Windblade
-Copyright (c) 2019 Dan
-Copyright (c) 2019 Kidcy
+Copyright (c) 2018 K4thos, NeatUnsou, ShinLucho
+Copyright (c) 2019 Daniel Porto, Gacel, Nikolay Griva
 Copyright (c) 2020 Wintermourn
-Copyright (c) 2020 Shiyo Kakuge
-Copyright (c) 2021 Kamekaze
-Copyright (c) 2021 two4teezee
-Copyright (c) 2021 Super
-Copyright (c) 2022 Eiton
-Copyright (c) 2022 Sam Hocevar
-Copyright (c) 2022 GaryCXJk
-Copyright (c) 2022 Lazin3ss
-Copyright (c) 2022 potsmugen
-Copyright (c) 2023 BwdYeti
-Copyright (c) 2023 fantasma
-Copyright (c) 2023 Wftk
-Copyright (c) 2024 wily-coyote
-Copyright (c) 2024 Jesuszilla
-Copyright (c) 2024 Kasasagi77
-Copyright (c) 2024 Jmorphman
+Copyright (c) 2021 Amavect, BwdYeti, Eiton, Super, two4teezee
+Copyright (c) 2022 fantasma, GaryCXJk, PotS, Sam Hocevar, Wreq!
+Copyright (c) 2023 Foobs, RollinJay, Wftk, wily-coyote
+Copyright (c) 2024 Jesuszilla, Kasasagi, Orange-Dolphin, Rakíel
+Copyright (c) 2025 Alceris, Kase, Leon Kasovan
+Copyright (c) 2026 Kokorz
+Copyright (c) 2016-2026 Ikemen GO contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -754,7 +741,44 @@ To check the log, you can type the command "git log" in the FFmpeg
 source directory, or browse the online repository at
 https://git.ffmpeg.org/ffmpeg
 
-Section 4: libxmp and Notices
+Section 4: libvpx and Notices
+-----------------------------
+libvpx is statically linked into the bundled FFmpeg libraries.
+Upstream: https://github.com/webmproject/libvpx
+
+Copyright (c) 2010, The WebM Project authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+  * Redistributions of source code must retain the above copyright
+    notice, this list of conditions and the following disclaimer.
+
+  * Redistributions in binary form must reproduce the above copyright
+    notice, this list of conditions and the following disclaimer in
+    the documentation and/or other materials provided with the
+    distribution.
+
+  * Neither the name of Google, nor the WebM Project, nor the names
+    of its contributors may be used to endorse or promote products
+    derived from this software without specific prior written
+    permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+Section 5: libxmp and Notices
 -----------------------------
 Upstream: https://github.com/libxmp/libxmp
 
@@ -842,7 +866,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-Section 5: SDL2 and Notices
+Section 6: SDL2 and Notices
 ---------------------------
 Upstream: https://github.com/libsdl-org/SDL
 

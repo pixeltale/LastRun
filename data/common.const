@@ -29,9 +29,14 @@ Default.LifeToGuardPointsMul = 1.5  ; multiplier for guard points the receiver l
 Super.LifeToGuardPointsMul = 0.33   ; multiplier for guard points the receiver loses when a super attack is blocked (overridden by guardpoints HitDef option)
 Default.LifeToDizzyPointsMul = 1.8  ; multiplier for dizzy points the receiver loses when a normal/special attack successfully hits (overridden by dizzypoints HitDef option)
 Super.LifeToDizzyPointsMul = 0      ; multiplier for dizzy points the receiver loses when a super attack successfully hits (overridden by dizzypoints HitDef option)
-Default.LifeToRedLifeMul = 0.75     ; multiplier for red life the receiver loses when a normal/special attack successfully hits (overridden by redlife HitDef option)
-Super.LifeToRedLifeMul = 0.75       ; multiplier for red life the receiver loses when a super attack successfully hits (overridden by redlife HitDef option)
+Default.LifeToRedLifeMul = 0.65     ; multiplier for red life the receiver loses when a normal/special attack successfully hits (overridden by redlife HitDef option)
+ChipToRedLifeMul = 0.35
+Super.LifeToRedLifeMul = 0.85       ; multiplier for red life the receiver loses when a super attack successfully hits (overridden by redlife HitDef option)
 Default.IgnoreDefeatedEnemies = 1
+
+;RedLife Mechanic
+RedLifeRegenFrames = 10     ; red life regeneration interval (in frames)
+RedLifeRegenPercent = 0.001 ; red life regenerated each interval (percentage of max life)
 
 ; tag.zss options
 TagInTime = 20                 ; tag-in total switch time

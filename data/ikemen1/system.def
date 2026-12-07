@@ -211,8 +211,6 @@ menu.itemname.storymode.back = BACK
 menu.itemname.menunetwork = NETWORK
 menu.itemname.menunetwork.serverhost = HOST GAME
 menu.itemname.menunetwork.serverjoin = JOIN GAME
-menu.itemname.menunetwork.steamhost = STEAM HOST
-menu.itemname.menunetwork.steamjoin = STEAM JOIN
 menu.itemname.menunetwork.back = BACK
 
 ; known IP addresses show up before serverjoin.back item
@@ -221,7 +219,7 @@ menu.itemname.menunetwork.serverjoin.back = BACK
 
 ; This group is hidden and should not be moved to other menus.
 ; It's opened automatically, after synchronization with online player.
-menu.itemname.server.netplayversus = VERSUS 2P
+menu.itemname.server.netplayversus = VERSUS
 menu.itemname.server.netplayteamcoop = ARCADE CO-OP
 menu.itemname.server.netplaysurvivalcoop = SURVIVAL CO-OP
 menu.itemname.server.back = EXIT
@@ -431,6 +429,9 @@ title.layerno = 2
 
 ; Text rendered using title element (hardcoded in Mugen)
 ;title.<gamemode>.text = 
+title.netplayversus.text = ONLINE VERSUS
+title.netplayteamcoop.text = ONLINE CO-OP
+title.netplaysurvivalcoop.text = ONLINE SURVIVAL
 title.arcade.text = ARCADE
 title.teamarcade.text = TEAM ARCADE
 title.teamcoop.text = TEAM CO-OP
@@ -439,9 +440,6 @@ title.teamversus.text = TEAM VERSUS
 title.versuscoop.text = VERSUS CO-OP
 title.freebattle.text = QUICK MATCH
 title.storymode.text = STORY MODE
-title.netplayversus.text = ONLINE VERSUS
-title.netplayteamcoop.text = ONLINE CO-OP
-title.netplaysurvivalcoop.text = ONLINE SURVIVAL
 title.training.text = TRAINING
 title.timeattack.text = TIME ATTACK
 title.survival.text = SURVIVAL

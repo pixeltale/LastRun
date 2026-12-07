@@ -1,0 +1,32 @@
+[Statedef -2]
+
+# Red Life regeneration
+let lifeRegen = 0;
+
+if map(_iksys_redLifeTimer) > 0 {
+	mapAdd{map: "_iksys_redLifeTimer"; value: -1}
+	if comboCount > 0{
+		mapAdd{map: "_iksys_redLifeTimer"; value: -2}
+	}
+}
+
+
+
+ignorehitpause{
+	# Delay between blocking/taking damage and beginning to recover HP
+	if moveType = H || stateNo = const(StateDownedGetHit_gettingUp) {
+		map(_iksys_redLifeTimer) := 90;
+	}
+	if playerNo = teamLeader && map(_iksys_redLifeTimer) <= 0 {
+		let lifeRegen = 1;
+	}
+	# Life Regen - Normal
+	if $lifeRegen && life < redLife && (gameTime % const(RedLifeRegenFrames)) = 0 && combocount = 0 { # every 30 frames (0.5s) by default
+		lifeAdd{value: min(redLife - life, ceil(lifeMax * const(RedLifeRegenPercent))); absolute: 1} # 0.5% lifeMax by default
+	}
+	# Life Regen - Mid-Combo
+	if $lifeRegen && life < redLife && (gameTime % 4) = 0 && combocount > 0 { # every 30 frames (0.5s) by default
+		lifeAdd{value: min(redLife - life, ceil(lifeMax * const(RedLifeRegenPercent))); absolute: 1} # 0.5% lifeMax by default
+	}
+
+}

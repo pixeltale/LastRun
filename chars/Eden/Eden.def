@@ -24,6 +24,7 @@ sprite  = Eden.sff           ;Sprite
 anim    = Eden.air           ;Animation
 sound   = Eden.snd           ;Sound
 ai      = Eden.ai            ;AI hints data (not used)
+trials 	= trials.dat
 movelist1 = movelist.dat     ;Ikemen feature: Movelist
 movelist2 = movelist1.dat
 movelist3 = movelist2.dat

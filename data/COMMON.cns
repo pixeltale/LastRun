@@ -832,6 +832,7 @@ trigger1 = time = 0
 attr = S, NT
 animtype  = hard
 damage = 180, 0
+redlife = 0
 guardflag = MA
 pausetime = 8,8
 sparkno = 2
@@ -906,6 +907,7 @@ trigger1 = time = 0
 attr = S, NT
 animtype  = hard
 damage = 180, 0
+redlife = 0
 guardflag = MA
 pausetime = 8,8
 sparkno = 2
@@ -6766,8 +6768,14 @@ value = 0
 ;Proximity Block.
 [State 0, AttackDist]
 type = AttackDist
-trigger1 = 1
+trigger1 = enemynear, statetype != A
 value = 50
+ignorehitpause = 1
+persistent = 1
+[State 0, AttackDist]
+type = AttackDist
+trigger1 = enemynear, statetype = A
+value = 0
 ignorehitpause = 1
 persistent = 1
 

@@ -190,11 +190,12 @@ yScale = 0.67
 offset = 0, 0
 
 ; ----------------------------------------------------------
-;[Music]
+[Music]
 ; Put a filename for a MOD, MP3 or MIDI here, or just leave it
 ; blank if you don't want music. If an invalid filename is
 ; given, then no music will play.
-;bgMusic = phoneoff.mp3
+bgMusic = ESTI_SIN.mp3
+round3.bgmusic = sound/SIN_LASTSCENE.mp3
 ;
 ; bgmLoopstart = <sample number>
 ; bgmloopend = <sample number>

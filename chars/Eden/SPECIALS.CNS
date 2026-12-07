@@ -111,7 +111,8 @@ persistent 		= 0
 type = HitDef 
 trigger1 	= !MoveContact && !MoveReversed
 attr = SCA, SP
-damage 		= 100 * (root, map(P4)), 5
+damage 		= 100 * (root, map(P4)), 25
+redlife		= 100 * const(Default.LifeToRedLifeMul), 25 * const(ChipToRedLifeMul)
 animtype 		= light                 ;Animation type: Light, Medium, Heavy, Back (def: Light)
 air.animtype 	= back
 guardflag 	= M
@@ -205,7 +206,8 @@ persistent 		= 0
 type = HitDef 
 trigger1 	= !MoveContact && !MoveReversed
 attr = SCA, SP
-damage 		= 100 * (root, map(P4)), 10
+damage 		= 120 * (root, map(P4)), 55
+redlife		= 120 * const(Default.LifeToRedLifeMul), 55 * const(ChipToRedLifeMul)
 animtype 		= light                 ;Animation type: Light, Medium, Heavy, Back (def: Light)
 air.animtype 	= back
 guardflag 	= M
@@ -386,7 +388,7 @@ persistent 		= 0
 type = HitDef 
 trigger1 	= !MoveContact && !MoveReversed
 attr = S, SA
-damage 			= 30 * map(P4)
+damage 			= 30 * map(P4), 10
 guardflag 		= M
 hitflag 			= MAF
 pausetime 		= 8, 8
@@ -482,7 +484,7 @@ trigger1	= !MoveContact && !MoveReversed
 attr 		= S, NA
 animtype 		= Hard
 air.animtype 	= back
-damage 		= 35
+damage 		= 35, 10
 hitflag 		= MAF
 guardflag 	= H
 pausetime 	= 12,12 + 2 * (enemy, movetype = A)
@@ -652,7 +654,7 @@ triggerall = Map(RETRIBUTION) = 0
 trigger1 	= !MoveContact && !MoveReversed
 attr 	= S, SA
 p2facing  = 1
-damage 			= 60 * map(P4)
+damage 			= 60 * map(P4), 20
 guardflag 		= M
 hitflag 			= MAF
 pausetime 		= 10, 10
@@ -794,7 +796,7 @@ type = HitDef
 trigger1	= Map(RETRIBUTION) = 0 || animelem = 4
 trigger1 	= animelem = 4 || animelem = 5
 attr = S, SA
-damage 			= 50 * map(P4), 4
+damage 			= 50 * map(P4), 10
 guardflag 		= M
 hitflag 			= MAF
 pausetime 		= 8, 8
@@ -959,7 +961,7 @@ type = HitDef
 trigger1	= Map(RETRIBUTION) = 0
 trigger1 	= !MoveContact && !MoveReversed
 attr 			= S, SA
-damage 			= 120 * map(P4)
+damage 			= 120 * map(P4), 25
 guardflag 		= M
 hitflag 			= MAF
 animtype			= diagup
@@ -1144,7 +1146,8 @@ type = HitDef
 trigger1 	= time % 5 = 0
 trigger1 	= sysvar(1) < 3
 attr = SCA, SP
-damage 		= 55 * (root, map(P4)), 10
+damage 		= 55 * (root, map(P4)), 30
+redlife		= 55 * const(Default.LifeToRedLifeMul), 30 * const(ChipToRedLifeMul)
 animtype 		= light                 ;Animation type: Light, Medium, Heavy, Back (def: Light)
 air.animtype 	= back
 guardflag 	= M
@@ -1971,7 +1974,8 @@ type = HitDef
 trigger1 	= time % 2 = 0
 trigger1 	= sysvar(1) < 5
 attr = SCA, SP
-damage 		= 15 * (root, map(P4)), 10
+damage 		= 15 * (root, map(P4)), 20
+redlife		= 15 * const(Default.LifeToRedLifeMul), 20 * const(ChipToRedLifeMul)
 animtype 		= light                 ;Animation type: Light, Medium, Heavy, Back (def: Light)
 air.animtype 	= back
 guardflag 	= M
@@ -2618,17 +2622,25 @@ value = 1
 ignorehitpause = 0
 persistent = 1
 
+[State 0, PlaySnd]
+type = PlaySnd
+trigger1 = !time
+value = F20,0
+volume = 100 
+channel = 1
+ignorehitpause = 1
+
 [State 0, SuperPause]
 type = SuperPause
 trigger1 = time = 0
 time = 30
-sound = 20,0
 pos = 0,0
 movetime = 0
 darken = 1
 p2defmul = 1
 poweradd = 0
 unhittable = 1
+
 
 [State 0, VelSet]
 type = VelSet
@@ -2670,7 +2682,7 @@ p2facing = 1
 trigger1 = !MoveContact && !MoveReversed
 hitonce = 1
 attr = S, HA
-damage = 30*MAP(P4), 10
+damage = 100*MAP(P4), 10
 hitflag = MAFD
 guardflag = M
 pausetime = 20,25
@@ -2790,7 +2802,7 @@ guardflag = MA
 pausetime = 5,10 - 5 *(movehitvar(overridden))
 sparkno = 2
 sparkxy = -25,-44
-hitsound   = 5,1
+hitsound   = 5,0 + (random > 499)
 guardsound 			= 6,0
 ground.type = Low
 animtype = medium
@@ -2834,7 +2846,7 @@ guardflag = MA
 pausetime = 10,10
 sparkno = 2
 sparkxy = -25,-44
-hitsound   = 5,1
+hitsound   = 5,3 + animelemno(0) = 34
 animtype = Hard
 ground.slidetime = 14
 ground.hittime  = 90
@@ -2880,7 +2892,7 @@ guardflag = MA
 pausetime = 40- 20 *(movehitvar(overridden)),40 - 20 *(movehitvar(overridden))
 sparkno = 3
 sparkxy = -25,-44
-hitsound   = 5,1
+hitsound   = 5,2
 guardsound 			= 6,0
 ground.type = trip
 air.type	= trip

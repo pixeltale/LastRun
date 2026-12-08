@@ -205,8 +205,8 @@ ignorehitpause = 1
 [State 0, DisplayToClipboard]
 type = DisplayToClipboard
 trigger1 = 1
-text = "prevstateno = %.0f retribution = %.0f"
-params = camerapos x, map(forceretribution)
+text = "camerapos x = %.0f pos x = %.0f camtimer = %.0f"
+params = camerapos x, pos x, map(CamResetTimer)
 ignorehitpause = 1
 persistent = 1
 

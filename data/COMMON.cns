@@ -5910,6 +5910,15 @@ map = "Pursuit"
 value = 0
 ignorehitpause = 1
 
+[State 0, MapAdd]  ;Refill in Trials Mode
+type = MapAdd
+triggerall = gamemode = "Trials"
+trigger1 = combocount = 0 && enemy, movetype != H 
+trigger1 = map(Pursuit) < 999
+map = "Pursuit"
+value = 5
+ignorehitpause = 1
+
 ;======================================
 ;TERMINA Calculations
 ;======================================

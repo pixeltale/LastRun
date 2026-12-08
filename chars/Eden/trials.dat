@@ -1,0 +1,88 @@
+[TrialDef, Simple Chain Combo]
+trial.difficulty = Beginner
+trial.textbox = This is a basic attack string combo.
+
+trialstep.1.text = Light
+trialstep.1.glyphs = ^A
+trialstep.1.stateno = 200
+
+trialstep.2.text = Medium
+trialstep.2.glyphs = ^B
+trialstep.2.stateno = 210
+
+trialstep.3.text = Heavy
+trialstep.3.glyphs = ^C
+trialstep.3.stateno = 220 | 225
+
+[TrialDef, Simple Chain Combo 2]
+trial.difficulty = Beginner
+trial.textbox = Eden's Petrichor (214A) is a 3-Hit\nattack. The final hit ends in a hard knockdown,\nending your combo.
+
+trialstep.1.text = Crouching Light
+trialstep.1.glyphs = _D^A
+trialstep.1.stateno = 400
+
+trialstep.2.text = Crouching Medium
+trialstep.2.glyphs = _D^B
+trialstep.2.stateno = 410
+
+trialstep.3.text = Crouching Heavy
+trialstep.3.glyphs = _D^C
+trialstep.3.stateno = 420
+
+trialstep.4.text = Petrichor (214A)
+trialstep.4.glyphs = _QDB^A
+trialstep.4.stateno = 1010
+
+trialstep.5.text = Follow-Up
+trialstep.5.glyphs = ^A
+trialstep.5.stateno = 1010
+
+trialstep.6.text = Ender
+trialstep.6.glyphs = ^A
+trialstep.6.stateno = 1011
+
+[TrialDef, Simple Link Combo]
+trial.difficulty = Beginner
+trial.textbox = Eden's Petrichor (214B) is a Single-Hit lunging\nattack. It launches grounded opponents high\nenough for a juggle combo.
+
+trialstep.1.text = Close Heavy
+trialstep.1.glyphs = ^C
+trialstep.1.stateno = 220
+
+trialstep.2.text = Standing Light
+trialstep.2.glyphs = ^A
+trialstep.2.stateno = 200
+
+trialstep.3.text = Standing Heavy (Far)
+trialstep.3.glyphs = ^C
+trialstep.3.stateno = 225
+
+trialstep.4.text = Petrichor (214B)
+trialstep.4.glyphs = _QDB^B
+trialstep.4.stateno = 1015
+
+trialstep.5.text = Territory Lord (623B)
+trialstep.5.glyphs = _DSF^B
+trialstep.5.stateno = 1021
+
+
+[TrialDef, Retribution Combo]
+trial.difficulty = Intermediate
+trial.textbox = After whiff punishing an attack, the first\nspecial move to hit in the ensuing combo will have a\nunique effect.
+trial.dummymode = stand
+trial.guardmode = none
+trial.dummybuttonjam = C
+trial.dummybuttondelay = 90
+
+trialstep.1.text = 5C (Far)
+trialstep.1.glyphs = ^C
+trialstep.1.stateno = 225
+
+trialstep.2.text = Water's Edge (214B)
+trialstep.2.glyphs = _QDB^B
+trialstep.2.stateno = 1015
+
+trialstep.3.text = Territory Lord (623B)
+trialstep.3.glyphs = _DSF^B
+trialstep.3.stateno = 1021

@@ -1,0 +1,38 @@
+{
+  "chars": {
+    "chars/eden/eden.def": {
+      "speedrun": [],
+      "trials": {
+        "Retribution Combo": {
+          "besttime": 322,
+          "cleared": true
+        },
+        "Simple Chain Combo": {
+          "besttime": 77,
+          "cleared": true
+        },
+        "Simple Chain Combo 2": {
+          "besttime": 349,
+          "cleared": true
+        },
+        "Simple Hitconfirm": {
+          "besttime": 133,
+          "cleared": true
+        },
+        "Simple Hitconfirm 2": {
+          "besttime": 137,
+          "cleared": true
+        },
+        "Simple Link Combo": {
+          "besttime": 329,
+          "cleared": true
+        },
+        "Standing Punch Chain": {
+          "besttime": 240,
+          "cleared": true
+        }
+      }
+    }
+  },
+  "version": 1
+}

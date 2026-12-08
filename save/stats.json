@@ -11,6 +11,10 @@
       "clearcount": {
         "eden": 4
       }
+    },
+    "trials": {
+      "playtime": 0,
+      "clear": 0
     }
   }
 }

@@ -856,9 +856,9 @@ persistent 		= 0
 type 				= HitDef
 trigger1 				= !movecontact && !movereversed
 ;===============================
-damage 				= 35 * MAP(P4),0
+damage 				= 45 * MAP(P4),0
 pausetime 			= 8,8 + 2 * (enemy, movetype = A)
-getpower 				= 25 * map(P4)
+getpower 				= 20
 ;===============================
 attr 				= S,NA
 hitflag 				= MAF
@@ -933,13 +933,13 @@ facep2 		= 1
 type 		= MapSet
 trigger1 		= movehit && !map(ComboStateCheck)
 map 			= "P1"
-value 		= 0.85	;90% Starting Prorate
+value 		= 0.80	;90% Starting Prorate
 ignorehitpause 	= 1
 [State -2, P2 Value Set]
 type 		= MapSet
 trigger1 		= movehit && map(ComboStateCheck)
 map 			= "P2"
-value 		= 0.85	;85% DMG For next hit
+value 		= 0.75	;85% DMG For next hit
 ignorehitpause = 1
 persistent 	= 0
 [State -2, P2 Accumulation - Scale]

@@ -8,6 +8,7 @@ randomselect
 ;-------------------------------------------------------------------------------
 [ExtraStages]
 stages/black.def, music = sound/StrikeAPose.mp3, music = sound/shotsky.mp3
+stages/OV.def, music = sound/StrikeAPose.mp3, music = sound/shotsky.mp3
 stages/purple.def, music = sound/BreathFromAnother.mp3, music = sound/BreathFromAnotherOrpheusMix.mp3
 stages/dark.def
 

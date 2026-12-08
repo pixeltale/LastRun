@@ -76,6 +76,7 @@ time = 1
 name = "w"
 command = w
 time = 1
+buffer.time = 0
 [Command]
 name = "s"
 command = s
@@ -300,6 +301,14 @@ command = /s
 time = 1
 
 ;-| Hold Dir |--------------------------------------------------------------
+[Command]
+name = "HOLD_R_TRAINING"
+COMMAND = /$R
+BUFFER.TIME = 0
+[Command]
+name = "HOLD_L_TRAINING"
+COMMAND = /$L
+BUFFER.TIME = 0
 [Command]
 name = "holdfwd" ;Required (do not remove)
 command = /$F

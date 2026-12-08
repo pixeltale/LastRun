@@ -20,6 +20,117 @@ if player(2), ctrl = 0 {
 }
 
 
+[Function ResetCamera()]
+Camera{view: fighting;}
+
+[Function TrainingReposition()] 
+
+
+mapSet {map: "CamResetTimer"; value: 5; redirectid: player(2), id;}
+
+if command != "HOLD_R_TRAINING" && command != "HOLD_L_TRAINING"{
+	Zoom{
+		EndLag: 0.8;
+	}
+	Camera{
+	# 533 for right corner, -533 for left corner
+	view: free; 
+	pos: 0, 0; 
+	}
+	if command != "holddown" {
+		PosSet {
+		x: -70; 
+		y: 0; 
+		redirectID: player(1),id;
+		}
+		PosSet {
+		x: 70;
+		y: 0;
+		redirectID: player(2),id;
+		}
+	}
+	if command = "holddown" {
+		PosSet {
+		x: 70; 
+		y: 0; 
+		redirectID: player(1),id;
+		}
+		PosSet {
+		x: -70;
+		y: 0;
+		redirectID: player(2),id;
+		}
+	}
+	
+}
+
+if command = "HOLD_R_TRAINING"{
+	Camera{
+	# 533 for right corner, -533 for left corner
+	view: free; 
+	pos: 600, 0; 
+	}
+	if command != "holddown" {
+		PosSet {
+		x: 0; 
+		y: 0; 
+		redirectID: player(1),id;
+		}
+		PosSet {
+		x: 195;
+		y: 0;
+		redirectID: player(2),id;
+		}
+	}
+	if command = "holddown" {
+		PosSet {
+		x: 195; 
+		y: 0; 
+		redirectID: player(1),id;
+		}
+		PosSet {
+		x: 0;
+		y: 0;
+		redirectID: player(2),id;
+		}
+	}
+}
+
+if command = "HOLD_L_TRAINING"{
+	Camera{
+	# 533 for right corner, -533 for left corner
+	view: free; 
+	pos: -600, 0;
+	}
+	if command != "holddown" {
+		PosSet {
+		x: 0; 
+		y: 0; 
+		redirectID: player(1),id;
+		}
+		PosSet {
+		x: -195;
+		y: 0;
+		redirectID: player(2),id;
+		}
+	}
+	if command = "holddown" {
+		PosSet {
+		x: -195; 
+		y: 0; 
+		redirectID: player(1),id;
+		}
+		PosSet {
+		x: 0;
+		y: 0;
+		redirectID: player(2),id;
+		}
+	}	
+}
+
+
+
+
 [Statedef +1]
 
 # Buffer Option - After Guard
@@ -55,6 +166,18 @@ ignorehitpause if map(_iksys_trainingPunish) = 1 && (stateno = [120, 155] || pre
 # Global states (not halted by Pause/SuperPause, no helper limitations)
 #===============================================================================
 [StateDef -4]
+
+ignorehitpause if command = "w" && gamemode = "Training"{
+	call TrainingReposition();
+}
+
+if player(2), map(CamResetTimer) > 0{
+	mapAdd {map: "CamResetTimer"; value: -1}
+}
+
+if player(2), map(CamResetTimer) = 0 {
+	call ResetCamera();
+}
 
 # Skip round and fight calls
 	if roundState < 2 {

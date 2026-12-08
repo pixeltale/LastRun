@@ -10,6 +10,26 @@ displayName = "Overlooking View"    ; Name to display on the select screen.
 versionDate = 2025.03.07            ; Version / Date of stage.
 ikemenVersion = 1.0                 ; Version of Ikemen GO the stage is made for
 author = "PXN."    ; Stage author name.
+attachedchar = data/dynamiclight/DynamicLight.def
+
+
+[Constants]
+Rimlight = 1
+RimLightR = 150
+RimLightG = 150
+RimLightB = 200
+RimLightAlpha = 120
+InnerShadow = 1
+InnerShadowR = 200
+InnerShadowG = 150
+InnerShadowB = 200
+InnerShadowAlpha = 30
+DynamicShadow = 1
+ShadowMulValue = 0.10
+ShadowRComponent = 30
+ShadowGComponent = 40
+ShadowBComponent = 20
+
 
 ; ----------------------------------------------------------
 [Camera]
@@ -261,11 +281,11 @@ tileSpacing = 0, 0
 mask = 1
 
 [BG Floor]
-type = parallax
+type = normal
 spriteno = 0, 0
 layerno = 0
 start = 0, 160
-delta = 0.8667, 1.0
+;delta = 0.8667, 1.0
 tile = 1, 0
 tilespacing = 0, 0
 width = 775, 1141; 0.8667, 1.2667

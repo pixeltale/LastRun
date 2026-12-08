@@ -29,10 +29,11 @@ menu.t_valuename = {
 		{itemname = 'wjump', displayname = motif.pause_menu.training_pause_menu.menu.valuename.dummymode_wjump},
 	},
 	guardmode = {
-		{itemname = 'none', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_none},		--0
-		{itemname = 'auto', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_auto},		--1
+		{itemname = 'none', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_none},
+		{itemname = 'auto', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_auto}, --1
 		{itemname = 'all', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_all},		--2
-		{itemname = 'instant', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_instant},		--3
+		{itemname = 'instant', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_instant},	--3
+		{itemname = 'FALSE', displayname = motif.pause_menu.training_pause_menu.menu.valuename.guardmode_pb},	--4
 	},
 	fallrecovery = {
 		{itemname = 'none', displayname = motif.pause_menu.training_pause_menu.menu.valuename.fallrecovery_none},
@@ -99,6 +100,8 @@ menu.t_valuename = {
 		{itemname = 'zero', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_0}, -- 0
 		{itemname = 'one', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_1}, -- 1
 		{itemname = 'two', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_2}, -- 1
+		{itemname = 'two', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_3}, -- 1
+		{itemname = 'two', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_4}, -- 1
 	},
 	pursuit = {
 		{itemname = 'normal', displayname = motif.pause_menu.training_pause_menu.menu.valuename.pursuit_normal}, -- 0
@@ -187,7 +190,7 @@ menu.t_itemname = {
                 if getInput(-1, sec.menu.done.key) then
                         if menu.currentMenu[1] == menu.currentMenu[2] then
                                 sndPlay(motif.Snd, sec.exit.snd[1], sec.exit.snd[2])
-                                menu.pauseExitDelay = gameOption('Input.PauseExitDelay')
+                                menu.pauseExitDelay = 0
                         else
                                 sndPlay(motif.Snd, sec.cancel.snd[1], sec.cancel.snd[2])
                         end
@@ -378,7 +381,7 @@ menu.t_itemname = {
 			sndPlay(motif.Snd, sec.cursor.done.snd[1], sec.cursor.done.snd[2])
 			--togglePause(false)
 			resetRound()
-			main.pauseMenu = false
+			main.pauseMenuActive = false
 			return false
 		end
 		return true
@@ -389,7 +392,7 @@ menu.t_itemname = {
 			sndPlay(motif.Snd, sec.cursor.done.snd[1], sec.cursor.done.snd[2])
 			--togglePause(false)
 			reload()
-			main.pauseMenu = false
+			main.pauseMenuActive = false
 			return false
 		end
 		return true
@@ -410,7 +413,7 @@ menu.t_itemname = {
 			--togglePause(false)
 			endMatch()
 			start.characterchange = true
-			main.pauseMenu = false
+			main.pauseMenuActive = false
 			start.f_selectReset(false)
 			return false
 		end
@@ -423,7 +426,7 @@ menu.t_itemname = {
 			--togglePause(false)
 			endMatch()
 			start.exit = true
-			main.pauseMenu = false
+			main.pauseMenuActive = false
 			return false
 		end
 		return true
@@ -458,21 +461,7 @@ function menu.f_createMenu(tbl, sec, bg, bool_main)
 		tbl.cursorPosY, tbl.moveTxt, tbl.item = main.f_menuCommonCalc(t, tbl.item, tbl.cursorPosY, tbl.moveTxt, sec, sec.cursor)
 		textImgReset(sec.title.TextSpriteData)
 		textImgSetText(sec.title.TextSpriteData, tbl.title)
-		local escPressed = esc()
-        local cancelPressed = getInput(-1, sec.menu.cancel.key)
-        local cancelPressedOnce = getInputTime(-1, sec.menu.cancel.key) == 1
-        local isTrainingPauseMenu = sec == motif.pause_menu.training_pause_menu
-        if escPressed or cancelPressed then
-            if isTrainingPauseMenu and not escPressed and cancelPressedOnce and menu.currentMenu[1] ~= menu.currentMenu[2] then
-                sndPlay(motif.Snd, sec.cancel.snd[1], sec.cancel.snd[2])
-                main.f_menuSnap(sec)
-                if type(menu.t_itemname._findParentPauseLoop) == 'function' then
-                    menu.currentMenu[1] = menu.t_itemname._findParentPauseLoop(menu.currentMenu[1], menu.currentMenu[2])
-                else
-                    menu.currentMenu[1] = menu.currentMenu[2]
-                end
-                return
-            end
+		if esc() or getInput(-1, sec.menu.cancel.key) then
 			if bool_main then
 				sndPlay(motif.Snd, sec.exit.snd[1], sec.exit.snd[2])
 				menu.pauseExitDelay = gameOption('Input.PauseExitDelay')
@@ -763,7 +752,7 @@ menu.movelistChar = 1
 function menu.f_init()
 	esc(false)
 	togglePause(true)
-	main.pauseMenu = true
+	main.pauseMenuActive = true
 	bgReset(motif.optionbgdef.BGDef)
 	local id = f_pauseMenuIdFromKey(f_pauseMenuKey(gameMode()))
 	if id == '' or menu.t_menuIndex == nil or menu.t_menuIndex[id] == nil then
@@ -821,7 +810,7 @@ function menu.f_run()
 		else
 			menu.pauseExitDelay = -1 --prevent retriggering at 0
 			togglePause(false)
-			main.pauseMenu = false
+			main.pauseMenuActive = false
 			return false
 		end
 	end
@@ -839,7 +828,7 @@ function menu.f_run()
 	else
 		menu.currentMenu[1]()
 	end
-	return main.pauseMenu
+	return main.pauseMenuActive
 end
 
 -- Reset selection/scroll state recursively for a menu table (root + submenus)

@@ -24,11 +24,7 @@ InnerShadowR = 200
 InnerShadowG = 150
 InnerShadowB = 200
 InnerShadowAlpha = 30
-DynamicShadow = 1
-ShadowMulValue = 0.15
-ShadowRComponent = 50
-ShadowGComponent = 50
-ShadowBComponent = 50
+
 
 ; ----------------------------------------------------------
 [Camera]

@@ -116,7 +116,7 @@ pausemovetime = 5
 persistent = 1
 redirectid = Player(2), id
 
-[State 0, Dynamic Shadow] 	;Uses basic explod tactics to simulate a rimlight effect.
+[State 0, Inner Shadow] 		;Uses basic explod tactics to simulate a rimlight effect.
 type = Explod				;Will be triggered based on stage.
 trigger1 = StageConst(InnerShadow)
 triggerall =  numexplod(909096)=0

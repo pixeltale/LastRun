@@ -1483,6 +1483,7 @@ persistent 		= 0
 [State 430, 2]
 type 	= HitDef 
 p2facing 	= 1
+trigger1	= !map(Retribution)
 trigger1 	=  !movecontact && !movereversed
 attr 		= C, NA
 damage 		= 90 * map(P4), 0
@@ -1519,8 +1520,66 @@ p2getp1state 			= 0
 missonoverride			= 0
 getpower 			= 120 * map(P4)
 
+[State 630, 2]
+type = HitDef 
+p2facing = 1
+triggerall = MAP(RETRIBUTION)
+trigger1 = !movecontact && !movereversed
+hitonce = 1
+attr = S, SA
+damage = 120, 10
+hitflag = MAFD
+guardflag = MAF
+pausetime 	= 25,25
+sparkno 		= 3
+sparkxy 		= -10,-45
+hitsound   	= 5,4
+guardsound 	= 6,0
+ground.type 	= TRIP
+air.type	= TRIP
+animtype 		= medium
+ground.slidetime 	= 14
+ground.hittime  	= 999
+ground.velocity 	= -20,-11
+air.velocity 		= -20,-10
+air.hittime 		= 999
+fall 			= 1
+fall.yvelocity 	= 0
+guard.slidetime 	= 12
+guard.hittime 		= 21
+guard.ctrltime 	= 10
+envshake.time 	= 8
+envshake.freq 	= 10
+envshake.ampl 	= 5
+envshake.phase 	= 1
+getpower 		= 200
+p2stateno 	= 5220
+p2getp1state 	= 0
+id			= 1
+
+;RETRIBUTION ---------------------------------------+
+[State 0, Zoom]
+type = zoom
+trigger1 = movehit && enemy,gethitvar(chainid) = 1
+trigger1 = enemy,HitShakeOver = 0
+scale = 1.5
+lag = 0.5
+stagebound = 1
+camerabound = 0
+pos = enemy, pos x,-20
+ignorehitpause=1
+[State -2, Retribution Reset]
+type = MapSet
+trigger1 = movehit && enemy,gethitvar(chainid) = 1
+map = "Retribution"
+value = 0
+ignorehitpause = 1
+persistent = 1
+;----------------------------------------------------+
+
 [State -2, Wallbounce Type Set]
 type 			= MapSet
+triggerall		= enemy,gethitvar(chainid) != 1
 trigger1 			= movehitvar(FRAME)
 map 				= "wallbounce_yvel"
 value 			= -6 /map(JuggleScale)

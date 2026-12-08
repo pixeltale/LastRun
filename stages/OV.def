@@ -26,9 +26,9 @@ InnerShadowB = 200
 InnerShadowAlpha = 30
 DynamicShadow = 1
 ShadowMulValue = 0.10
-ShadowRComponent = 30
-ShadowGComponent = 40
-ShadowBComponent = 20
+ShadowRComponent = 40
+ShadowGComponent = 50
+ShadowBComponent = 30
 
 
 ; ----------------------------------------------------------

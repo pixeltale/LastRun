@@ -97,11 +97,9 @@ menu.t_valuename = {
 	},
 	meter = {
 		{itemname = 'normal', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_normal}, -- 0
-		{itemname = 'zero', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_0}, -- 0
-		{itemname = 'one', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_1}, -- 1
-		{itemname = 'two', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_2}, -- 1
-		{itemname = 'two', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_3}, -- 1
-		{itemname = 'two', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_4}, -- 1
+		{itemname = 'zero', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_0}, -- 1
+		{itemname = 'one', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_1}, -- 2
+		{itemname = 'two', displayname = motif.pause_menu.training_pause_menu.menu.valuename.meter_2} -- 3
 	},
 	pursuit = {
 		{itemname = 'normal', displayname = motif.pause_menu.training_pause_menu.menu.valuename.pursuit_normal}, -- 0

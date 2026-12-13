@@ -2421,6 +2421,15 @@ trigger1 = !animtime && anim = 2122 || map(Lifetime) <= 0 || enemy, combocount
 type    		= S
 movetype		= A
 physics 		= S
+
+[State 0, MapSet] 
+type = MapAdd
+triggerall = !map(Termina.active)
+triggerall = !time
+trigger1 = prevstateno = [1000, 4000) && prevstateno != [2123,2127]
+map = "Pursuit"
+value = -333
+
 [State 200, 3]
 type = ChangeState
 trigger1 = 1
@@ -2432,6 +2441,15 @@ ctrl = 0
 type    		= S
 movetype		= A
 physics 		= S
+
+[State 0, MapSet] 
+type = MapAdd
+triggerall = !map(Termina.active)
+triggerall = !time
+trigger1 = prevstateno = [1000, 4000) && prevstateno != [2123,2127]
+map = "Pursuit"
+value = -333
+
 [State 200, 3]
 type = ChangeState
 trigger1 = 1
@@ -2454,7 +2472,7 @@ sprpriority 	= 10
 type = MapAdd
 triggerall = !map(Termina.active)
 triggerall = !time
-trigger1 = prevstateno = [1000, 4000)
+trigger1 = prevstateno = [1000, 4000) && prevstateno != [2123,2127]
 map = "Pursuit"
 value = -333
 

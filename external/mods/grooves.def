@@ -17,11 +17,6 @@ map_name = groove_style
 map_value = 2
 enabled = 1
 
-[C-GEAR]
-map_name = groove_style
-map_value = 3
-enabled = 1
-
 ; GROOVE STYLE FORMAT (old)
 
 ;[Groove Style]

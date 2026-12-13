@@ -89,7 +89,7 @@ menu.t_valuename = {
 	gear = {
 		{itemname = 'a', displayname = motif.pause_menu.training_pause_menu.menu.valuename.gear_a}, -- 0
 		{itemname = 'b', displayname = motif.pause_menu.training_pause_menu.menu.valuename.gear_b}, -- 1
-		{itemname = 'c', displayname = motif.pause_menu.training_pause_menu.menu.valuename.gear_c}, -- 2
+		--{itemname = 'c', displayname = motif.pause_menu.training_pause_menu.menu.valuename.gear_c}, -- 2
 	},
 	super = {
 		{itemname = 'a', displayname = motif.pause_menu.training_pause_menu.menu.valuename.super_a}, -- 0

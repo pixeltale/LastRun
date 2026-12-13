@@ -2450,7 +2450,13 @@ facep2 		= 0
 poweradd 		= 0
 sprpriority 	= 10
 
-
+[State 0, MapSet] 
+type = MapAdd
+triggerall = !map(Termina.active)
+triggerall = !time
+trigger1 = prevstateno = [1000, 4000)
+map = "Pursuit"
+value = -333
 
 [State 0, VarSet]		;Version Checker
 type 		= VarSet

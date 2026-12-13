@@ -178,6 +178,7 @@ value = 2125
 triggerall = map(Groove_Style) = 3
 triggerall = command = "22A" && !map(NOPCANCEL)
 triggerall = numhelper(2120) && !movehitvar(overridden)
+triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
 trigger1 = var(2)
 [State -1, C GEAR - DIRTY TRICK] ;22B
 type = ChangeState
@@ -185,6 +186,7 @@ value = 2123
 triggerall = map(Groove_Style) = 3
 triggerall = command = "22B" && !map(NOPCANCEL)
 triggerall = numhelper(2120) && !movehitvar(overridden)
+triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
 trigger1 = var(2)
 [State -1, C GEAR - DIRTY TRICK] ;22C
 type = ChangeState
@@ -192,6 +194,7 @@ value = 2124
 triggerall = map(Groove_Style) = 3
 triggerall = command = "22C" && map(TP_Limiter) = 0 && !map(NOPCANCEL)
 triggerall = numhelper(2120) && !movehitvar(overridden)
+triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
 trigger1 = var(2)
 
 ;===========================================================================

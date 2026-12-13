@@ -131,6 +131,12 @@ facep2 		= 1
 poweradd 		= 0
 sprpriority 	= 2
 
+[State 0, PosFreeze]
+type = PosFreeze
+trigger1 = animelemno(0) = [1,2]
+value = 1
+
+
 [State 0, Helper]
 type = Helper
 trigger1 = animelem = 3
@@ -211,7 +217,7 @@ ground.velocity 	= -2
 guard.ctrltime 	= 10
 guard.slidetime	= 10
 airguard.velocity 	= -3,-.8
-air.velocity 		= -5,-4 / root, map(JuggleScale)
+air.velocity 		= -5,-5 / root, map(JuggleScale)
 envshake.time 		= 0;
 air.fall 			= 1
 fall.yvelocity 	= 0
@@ -331,7 +337,7 @@ down.hittime 		= 15
 ground.velocity 	= -2
 guard.ctrltime 	= 10
 guard.slidetime	= 10
-air.velocity 		= -5,-4 / root, map(JuggleScale)
+air.velocity 		= -5,-5 / root, map(JuggleScale)
 envshake.time 		= 0;
 air.fall 			= 1
 fall.yvelocity 	= 0
@@ -555,7 +561,7 @@ ignorehitpause = 1
 type    		= U
 movetype		= A
 physics 		= N
-velset 		= (root, vel x) + 1, 10
+velset 		= 4, 10
 ctrl 		= 0
 anim 		= 1007 + 2*(root, map(Shrine))
 facep2 		= 0
@@ -2298,6 +2304,14 @@ trigger1 = animelem = 5
 x = vel x + 7
 y = -10
 
+[State -2, 	NO P-CANCEL]
+type 		= MapSet
+trigger1 		= combocount < 3
+map 			= "NOPCANCEL"
+value 		= 2
+ignorehitpause 	= 1
+persistent 		= 1
+
 
 [State -2, P1 Value Set]
 type 		= MapSet
@@ -2433,10 +2447,10 @@ ctrl = 1
 [Statedef 2100]
 type    = A
 physics = A
-anim 	= 100
+anim 	= 2500
 sprpriority = 1
 ctrl = 1
-velset = 7.5, 0
+velset = 7.5, vel y
 
 [State -1, Combo condition Reset]
 type = VarSet
@@ -2451,11 +2465,26 @@ trigger1 = prevstateno = [200, 4000] || prevstateno = [1000, 4000)
 map = "Pursuit"
 value = -333 - 333 * (enemy, stateno = [150, 153])
 
-[State - Airdash Momentum Preserve]
+
+
+[State - Airdash Momentum - A]
+type = velmul
+trigger1 = vel y <= 0
+trigger1 = time = 0
+y = 0.7
+[State - Airdash Momentum - B]
 type = mapset
+trigger1 = vel y > 0
 trigger1 = time < 15
-map = "ADM" ;AirDash Momentum Preserve
+map = "ADM"
 value = 1
+[State - Airdash Momentum - B]
+type = mapset
+trigger1 = time = 0
+map = "AD_FADE"
+value = 15
+
+
 [State -2, Lifetime Set]
 type 		= MapSet
 trigger1 		= time = 0
@@ -2480,7 +2509,7 @@ value = 1
 ignorehitpause = 1
 [State 0, ChangeState]
 type = ChangeState
-trigger1 = time = 10
+trigger1 = !animtime
 value = 50
 ctrl = 1
 
@@ -2516,6 +2545,13 @@ type = ChangeState
 value = 105
 triggerall = command = "44"
 trigger1 = anim = 2200 && animelemno(0) = 4
+;Fwd dash
+[State -1, Back Dash]
+type = ChangeState
+value = 99
+triggerall = command = "66"
+trigger1 = anim = 2200 && animelemno(0) = 4
+
 [State 1000, shake]
 type = EnvShake
 triggerall = anim = 2200 && animelemtime(4)>=0

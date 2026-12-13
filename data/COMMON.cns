@@ -5487,6 +5487,12 @@ trigger1 = map(TERMINA.ACTIVE)
 map = "TERMINA.TIME"
 value = 600
 ignorehitpause = 1
+[State 0, MapSet] ;START
+type = MapSet
+trigger1 = map(TERMINA.TIME) > 600
+map = "TERMINA.TIME"
+value = 600
+ignorehitpause = 1
 
 [State 0]
 type = Zoom
@@ -5606,6 +5612,14 @@ value = 55
 triggerall = statetype != A
 triggerall = command = "holdup" || command = "up"
 trigger1 = Map(JC) && movehitvar(overridden) = 0
+
+;Air Raid
+[State -1, Jump Cancel]
+type = ChangeState
+value = 40
+triggerall = statetype != A
+triggerall = command = "holdup" || command = "up"
+trigger1 = stateno = 100
 
 
 ;===========================================================================
@@ -6837,10 +6851,22 @@ triggerall = statetype = A
 trigger1 = Map(ADM) > 0 || (name = "JV" && stateno != 650 && map(ADM))
 y = 0
 
+[State - VelMul]
+type = velmul
+triggerall = statetype = A
+trigger1 = Map(AD_FADE) = 1
+x = 0.7
+ignorehitpause = 0
+
 [State - Airdash Momentum]
 type = mapadd
 trigger1 = Map(ADM) > 0
 map = "ADM" ;AirDash Momentum
+value = -1
+[State - Airdash Momentum]
+type = mapadd
+trigger1 = Map(AD_FADE) > 0
+map = "AD_FADE" ;AirDash Momentum
 value = -1
 
 
@@ -7200,17 +7226,17 @@ ignorehitpause = 1
 [State -2, A-Type]
 type = ChangeMovelist
 triggerall = !ishelper
-trigger1 = map(Groove_Style) = 0
+trigger1 = map(Groove_Style) = 1
 value = 0
 [State -2, B-Type]
 type = ChangeMovelist
 triggerall = !ishelper
-trigger1 = map(Groove_Style) = 1
+trigger1 = map(Groove_Style) = 2
 value = 1
 [State -2, C-Type]
 type = ChangeMovelist
 triggerall = !ishelper
-trigger1 = map(Groove_Style) = 2
+trigger1 = map(Groove_Style) = 3
 value = 2
 
 ;===============================================================================

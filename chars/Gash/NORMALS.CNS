@@ -740,7 +740,7 @@ getpower 				= 25 * map(P4)
 ;===============================
 attr 				= S,NA
 hitflag 				= MAF
-guardflag 			= L
+guardflag 			= M
 animtype 				= Light
 air.animtype 			= Light
 ground.TYPE 			= High
@@ -1768,3 +1768,72 @@ type = ChangeState
 trigger1 = animtime = 0
 value = 0
 ctrl = 1
+
+
+;---------------------------------------------------------------------------
+;Custom Dash Cancel - Dummy State
+[Statedef 99]
+physics = S
+anim = 100
+sprpriority = 1
+ctrl = 0
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = time = 1
+value = 100
+ctrl = 1
+;---------------------------------------------------------------------------
+;Step Dash
+[Statedef 100]
+type    = S
+physics = S
+anim = 100
+sprpriority = 1
+ctrl = 0
+
+[State 100, Ctrlset]
+type = CtrlSet
+trigger1 = time = 10
+value = 1
+
+[State 0, MapSet] 
+type = MapAdd
+triggerall = !map(Termina.active)
+triggerall = !time
+trigger1 = prevstateno = [200, 4000] || prevstateno = [1000, 4000)
+map = "Pursuit"
+value = -333 - 333 * (enemy, stateno = [150, 153])
+[State 0, MapSet] 
+type = MapAdd
+triggerall = map(Termina.active)
+triggerall = !time
+trigger1 = prevstateno = [200, 4000] || prevstateno = [1000, 4000)
+map = "Termina.Time"
+value = -100 - 100 * (enemy, stateno = [150, 153])
+
+[State 0, Mapadd]
+type 		= MapSet
+triggerall      = combocount
+trigger1 	    = !time
+Trigger1        = prevstateno = [200, 5000]
+map 		    = "SlowdownTime"
+value 		    = 5
+ignorehitpause 	= 1
+persistent 		= 1
+
+[State 100, 1]
+type = VelSet
+trigger1 = time = [0,8]
+x = const(velocity.run.fwd.x)
+
+[State 100, 2] ;Prevent run from canceling into walk
+type = AssertSpecial
+trigger1 = 1
+flag = NoWalk
+flag2 = noautoturn
+
+[State 100, 4]
+type = ChangeState
+trigger1 = time = 20
+value = 0
+ctrl = 0

@@ -110,7 +110,7 @@ trigger1 = ctrl
 ;ALTERNATIVE SUPER ATTACKS
 ;===========================================================================
 ;236236X - RED HOT BLADE
-[State -1, LASTRIDE A TYPE - CUT THROUGH THE DARK, RIDE BLACK LIGHTNING]
+[State -1, LASTRIDE A TYPE - SLASH EVERYTHING AWAY, SHOW NO MERCY!!]
 type = ChangeState
 value = 3200 + 10*(statetype=A)
 triggerall = map(Super_Type) = 1
@@ -172,7 +172,7 @@ triggerall = command = "236D"
 triggerall =  stateno != [2100, 3000) && !numhelper(2101)
 triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
 trigger1 = var(2)
-[State -1, B GEAR - CASH STEP]
+[State -1, B GEAR - JAMAICAN WALK]
 type = ChangeState
 value = 2255
 triggerall = map(Groove_Style) = 2
@@ -180,51 +180,62 @@ triggerall = command = "D" && command = "holdfwd"
 triggerall = statetype != A && stateno != [2100, 3000) && !numhelper(2101)
 triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
 trigger1 = var(2)
-
+[State -1, B GEAR - RKO - JWalk Cancel]
+type = ChangeState
+value = 2250
+triggerall = map(Groove_Style) = 2
+triggerall = command = "236D"
+trigger1 = stateno = 2255
+[State -1, B GEAR - TAMPA KING - JWalk Cancel]
+type = ChangeState
+value = 2200
+triggerall = map(Groove_Style) = 2
+triggerall = command = "214D"
+trigger1 = stateno = 2255
 
 ;===========================================================================
 ;SPECIAL ATTACKS
 ;===========================================================================
 ;623A
-[State -1, A DP]
-type = ChangeState
-value = 1030
-triggerall = statetype != A
-triggerall = command = "623A"
-trigger1 = var(1)
-;623B
-[State -1, A DP]
-type = ChangeState
-value = 1031
-triggerall = statetype != A
-triggerall = command = "623B"
-trigger1 = var(1)
-;623C
-[State -1, A DP]
-type = ChangeState
-value = 2030
-triggerall = statetype != A
-triggerall = command = "623C"
-triggerall = power >= 500
-trigger1 = var(1)
+;[State -1, A DP]
+;type = ChangeState
+;value = 1030
+;triggerall = statetype != A
+;triggerall = command = "623A"
+;trigger1 = var(1)
+;;623B
+;[State -1, A DP]
+;type = ChangeState
+;value = 1031
+;triggerall = statetype != A
+;triggerall = command = "623B"
+;trigger1 = var(1)
+;;623C
+;[State -1, A DP]
+;type = ChangeState
+;value = 2030
+;triggerall = statetype != A
+;triggerall = command = "623C"
+;triggerall = power >= 500
+;trigger1 = var(1)
 
 ;624A
 [State -1, A DP]
 type = ChangeState
 value = 1020
-triggerall = command = "624A"
+triggerall = command = "623A"
 trigger1 = var(1)
 ;624B
 [State -1, B DP]
 type = ChangeState
 value = 1019
-triggerall = command = "624B"
+triggerall = command = "623B"
 trigger1 = var(1)
 ;624C
 [State -1, B DP]
 type = ChangeState
 value = 2020
-triggerall = command = "624C"
+triggerall = command = "623C"
 triggerall = power >= 500
 trigger1 = var(1)
 
@@ -232,7 +243,7 @@ trigger1 = var(1)
 [State -1, Crouching Heavy]
 type = ChangeState
 value = 1000
-triggerall = !numhelper(1005) || map(SHRINE)
+triggerall = !numhelper(1005)
 triggerall = command = "236A"
 triggerall = statetype != A
 trigger1 = var(1)
@@ -240,7 +251,7 @@ trigger1 = var(1)
 [State -1, Crouching Heavy]
 type = ChangeState
 value = 1001
-triggerall = !numhelper(1005) || map(SHRINE)
+triggerall = !numhelper(1005)
 triggerall = command = "236B"
 triggerall = statetype != A
 trigger1 = var(1)

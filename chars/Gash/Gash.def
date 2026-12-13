@@ -25,9 +25,9 @@ sprite  = Gash.sff           ;Sprite
 anim    = Gash.air           ;Animation
 sound   = Gash.snd           ;Sound
 ai      = Gash.ai            ;AI hints data (not used)
-movelist1 = movelist.dat     ;Ikemen feature: Movelist
-movelist2 = movelist1.dat
-movelist3 = movelist2.dat
+movelist = movelist.dat     ;Ikemen feature: Movelist
+movelist1 = movelist1.dat
+movelist2 = movelist2.dat
 
 ; Maps character selection buttons to palette numbers.
 [Palette Keymap]

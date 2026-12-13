@@ -2523,7 +2523,7 @@ type = HitDef
 triggerall = animelemno(0) < 7
 trigger1 	= time % 2 = 0
 attr = S, HA
-damage 			= 10 * map(P4) + 5
+damage 			= 10 * map(P4) + 7
 guardflag 		= M
 hitflag 			= MAFD
 pausetime 		= 0, 2
@@ -2559,7 +2559,7 @@ getpower 			= 0
 type = HitDef 
 trigger1 	= animelem = 7
 attr = S, HA
-damage 			= 50
+damage 			= 100
 guardflag 		= M
 hitflag 			= MAF
 pausetime 		= 15, 10

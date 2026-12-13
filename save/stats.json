@@ -15,6 +15,15 @@
     "trials": {
       "playtime": 0,
       "clear": 0
+    },
+    "netplayversus": {
+      "playtime": 0,
+      "clear": 9,
+      "clearcount": {
+        "stat": 1,
+        "eden": 6,
+        "gash": 2
+      }
     }
   }
 }

@@ -26,8 +26,7 @@ sound   = Eden.snd           ;Sound
 ai      = Eden.ai            ;AI hints data (not used)
 trials 	= trials.dat
 movelist = movelist.dat     ;Ikemen feature: Movelist
-movelist1 = movelist1.dat
-movelist2 = movelist2.dat
+movelist1 = movelist2.dat
 
 ; Maps character selection buttons to palette numbers.
 [Palette Keymap]

@@ -1,4 +1,4 @@
-<#f0f000>MICHEAL "CASH" HAZARD: B-TYPE</>
+<#f0f000>MICHEAL "GASH" HAZARD: B-TYPE</>
 <#f0f000>COMMAND NORMALS</>
 CLOSE QUARTERS            						_CLOSE^C
 CHAIN            						_F_+^C
@@ -38,7 +38,8 @@ Flamagra Burnout</>		_QDB_QDB_+^A/^B/^C
 <#f0f000>ALTERNATIVE SPECIAL MOVES: B-GEAR</>
 CUT RULE: ODE TO THE TAMPA KING						_QDB+^D
    <#bbbbbb>Gash readies a powerful shoulder charge, modeled
-   after some asshole he fought in a parking lot once.</>
+   after some asshole he fought in a parking lot once. Can be dash-canceled
+   during the charge.</>
    _!EMBODIMENT OF TAMPA KING								(Level 3 Charge) _XFF
       <#bbbbbb>Gash dash cancels the shoulder charge, and for
       a limited period of time, can cancel any move that makes

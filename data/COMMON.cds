@@ -913,15 +913,19 @@ buffer.time = 10
 [Command]
 name = "623A"
 command = ~F, D, DF, a
+steptime = 7
 [Command]
 name = "623B"
 command = ~F, D, DF, b
+steptime = 7
 [Command]
 name = "623C"
 command = ~F, D, DF, c
+steptime = 7
 [Command]
 name = "623D"
 command = ~F, D, DF, d
+steptime = 7
 
 [Command]
 name = "236BC"

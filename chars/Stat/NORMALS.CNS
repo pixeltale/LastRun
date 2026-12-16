@@ -1128,10 +1128,10 @@ ctrl = 1
 ;Standing Deadzone
 [Statedef 700]
 type    		= S
-movetype	= A
+movetype		= A
 physics 		= S
 juggle  		= 0
-poweradd	= 0
+poweradd		= 0
 ctrl 		= 0
 velset 		= vel x,0
 anim 		= 700
@@ -1190,12 +1190,12 @@ sparkxy 				= -p2dist x * 0.25, -60
 hitsound 				= 5,3
 guardsound 			= 6,0
 ;===============================
-ground.hittime  		= 30
+ground.hittime  		= 34
 ground.velocity 		= -35,-6
-air.hittime  			= 30
+air.hittime  			= 34
 air.velocity 			= -35,-6 / map(JuggleScale)
 down.velocity 			= -1,-5
-down.hittime 			= 30
+down.hittime 			= 34
 fall.yvelocity			= 0
 ;===============================
 guard.ctrltime 			= 18

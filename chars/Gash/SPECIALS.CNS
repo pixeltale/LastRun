@@ -2549,7 +2549,7 @@ trigger1 = anim = 2200 && animelemno(0) = 4
 [State -1, Back Dash]
 type = ChangeState
 value = 99
-triggerall = command = "66"
+triggerall = command = "66" || command = "66_LENIENT"
 trigger1 = anim = 2200 && animelemno(0) = 4
 
 [State 1000, shake]
@@ -2568,12 +2568,12 @@ sysvar(1) = 0
 [State 0, VarSet]
 type = VarAdd
 triggerall = anim = 2200
-trigger1 = time = 20 || time = 60
+trigger1 = time = 18 || time = 60
 sysvar(1) = 1
 [State 0, PalFXWiz]		;Charge Indicator
 type = PalFX
 triggerall = anim = 2200
-trigger1 = time = 20 || time = 60
+trigger1 = time = 18 || time = 60
 time = 5
 add = 0,-200,-200
 mul = 256,256,256

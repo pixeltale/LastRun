@@ -471,6 +471,11 @@ name = "66"
 command = F, F
 time = 10
 buffer.time = 1
+[Command];Lenient Dash input, for cancels and such
+name = "66_LENIENT"
+command = F, F
+time = 10
+buffer.time = 8
 [Command]
 name = "FF"
 command = F, F
@@ -987,28 +992,28 @@ time = 6
 [Command]
 name = "214A"
 command = ~D, B, a
-steptime = 7
+steptime = 9
 [Command]
 name = "214A"
 command = ~D, B, UB, a
 [Command]
 name = "214B"
 command = ~D, B, b
-steptime = 7
+steptime = 9
 [Command]
 name = "214B"
 command = ~D, B, UB, b
 [Command]
 name = "214C"
 command = ~D, B, c
-steptime = 7
+steptime = 9
 [Command]
 name = "214C"
 command = ~D, B, UB, c
 [Command]
 name = "214D"
 command = ~D, B, d
-steptime = 7
+steptime = 9
 [Command]
 name = "214D"
 command = ~D, B, UB, d

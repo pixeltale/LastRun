@@ -1794,7 +1794,7 @@ ctrl = 0
 
 [State 100, Ctrlset]
 type = CtrlSet
-trigger1 = time = 10 || prevstateno = [200, 4000] || prevstateno = [1000, 4000)
+trigger1 = time = 8 || prevstateno = [200, 4000] || prevstateno = [1000, 4000)
 value = 1
 
 [State 0, MapSet] 

@@ -70,7 +70,7 @@ value 		= 1
 ignorehitpause = 1
 [State -2, Pursuit Cancel - SPECIALS]
 type 		= MapSet
-trigger1 		= stateno = [1000,4000)
+trigger1 		= stateno = [1000,3000)
 map 			= "PURSUITCANCEL_SPECIALS"
 value 		= 1
 ignorehitpause = 1

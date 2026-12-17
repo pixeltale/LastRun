@@ -1191,9 +1191,9 @@ hitsound 				= 5,3
 guardsound 			= 6,0
 ;===============================
 ground.hittime  		= 34
-ground.velocity 		= -35,-6
+ground.velocity 		= -35,-5
 air.hittime  			= 34
-air.velocity 			= -35,-6 / map(JuggleScale)
+air.velocity 			= -35,-5 / map(JuggleScale)
 down.velocity 			= -1,-5
 down.hittime 			= 34
 fall.yvelocity			= 0

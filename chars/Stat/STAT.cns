@@ -195,6 +195,13 @@ persistent		= 1
 
 [Statedef -2]
 
+[State -2, Stardash Failsafe Set]
+type 		= MapSet
+trigger1 		= !numhelper(2105)
+map 			= "StarDash"
+value 		= 0
+ignorehitpause 	= 1
+
 [State -2, Fatal Attraction Tick Down]
 type 		= MapAdd
 trigger1 		= map(Attraction) > 0 && combocount = 0

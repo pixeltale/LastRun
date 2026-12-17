@@ -152,7 +152,7 @@ trigger1 = var(2)
 type = ChangeState
 value = 2100
 triggerall = map(Groove_Style) = 1
-triggerall = command = "FF" && !map(AirDash) && !map(NOPCANCEL)
+triggerall = (command = "FF" || command = "66_LENIENT") && !map(AirDash) && !map(NOPCANCEL)
 triggerall = statetype = A && (pos y < -60 || stateno = [1020,1025])
 triggerall = (stateno != [1000, 3000) && stateno != [600,630]) || (map(Pursuit) >= 333 || map(Termina.Active))
 trigger1 = var(2)

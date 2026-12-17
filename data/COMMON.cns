@@ -3960,7 +3960,7 @@ value = F7,0
 
 [State 5222, State]
 type = SelfState
-trigger1 = time = 5
+trigger1 = time = 8
 value = 5223
 
 ;------------------
@@ -5583,7 +5583,7 @@ trigger1 = MAP(pursuit.MAX)
 [State -1, Pursuit Dash Cancel]
 type = ChangeState
 value = 100
-triggerall = command = "FF" && (map(Pursuit) >= 333 || map(TERMINA.ACTIVE))
+triggerall = (command = "FF" || command = "66_LENIENT") && (map(Pursuit) >= 333 || map(TERMINA.ACTIVE))
 triggerall = statetype != A && !map(NOPCANCEL)
 triggerall = movecontact = [1, 10] && !map(DC.OVERRIDE)
 trigger1 = (MAP(PURSUITCANCEL_NORMALS)|| MAP(PURSUITCANCEL_SPECIALS))

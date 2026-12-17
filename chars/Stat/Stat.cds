@@ -138,7 +138,31 @@ trigger1 = var(2)
 ;===========================================================================
 ;ALTERNATIVE SPECIALS
 ;===========================================================================
-;Not Implemented
+[State -1, A GEAR - BALL]
+type = ChangeState
+value = 2100
+triggerall = map(Groove_Style) = 1 && !numhelper(2105)
+triggerall = command = "214D"
+triggerall = statetype != A && stateno != [2100, 3000) && !numhelper(2101) && !map(NOPCANCEL)
+triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
+trigger1 = var(2)
+[State -1, A GEAR - BALL]
+type = ChangeState
+value = 2101
+triggerall = map(Groove_Style) = 1 && numhelper(2105)
+triggerall = command = "214D"
+triggerall = statetype != A && stateno != [2100, 3000) && !numhelper(2101) && !map(NOPCANCEL)
+triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
+trigger1 = var(2)
+[State -1, A GEAR - BALLDASH]
+type = ChangeState
+value = 2115
+triggerall = map(Groove_Style) = 1
+triggerall = command = "236D"
+triggerall = map(StarDash)
+triggerall = stateno != [2100, 3000) && !numhelper(2101) && !map(NOPCANCEL)
+triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
+trigger1 = var(2)
 
 ;===========================================================================
 ;SPECIAL ATTACKS

@@ -694,22 +694,22 @@ time = 20
 
 [Command]
 name = "632146A"
-command = ~$F, D, $B, $F, a
+command = ~$F, $D, $B, $F, a
 time = 25
 buffer.time = 10
 [Command]
 name = "632146B"
-command = ~$F, D, $B, $F, b
+command = ~$F, $D, $B, $F, b
 time = 25
 buffer.time = 10
 [Command]
 name = "632146C"
-command = ~$F, D, $B, $F, c
+command = ~$F, $D, $B, $F, c
 time = 25
 buffer.time = 10
 [Command]
 name = "632146D"
-command = ~$F, D, $B, $F, d
+command = ~$F, $D, $B, $F, d
 time = 25
 buffer.time = 10
 
@@ -817,23 +817,6 @@ buffer.time = 10
 name = "6246D"
 command = ~$F, $D, $B, F, d
 buffer.time = 10
-
-[Command]
-name = "632146A"
-command = ~F, DF, D, DB, B, F, a
-buffer.time = 15
-[Command]
-name = "632146B"
-command = ~F, DF, D, DB, B, F, b
-buffer.time = 15
-[Command]
-name = "632146C"
-command = ~F, DF, D, DB, B, F, c
-buffer.time = 15
-[Command]
-name = "632146D"
-command = ~F, DF, D, DB, B, F, x
-buffer.time = 15
 
 [Command]
 name = "41236A"

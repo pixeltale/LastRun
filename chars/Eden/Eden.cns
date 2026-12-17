@@ -365,7 +365,7 @@ triggerall 	= teamside=1
 trigger1 		= map(Groove_Style) = 2 && map(Termina.Start)
 removetime 	= -1
 layerno 		= 0
-text 		= "Impossible\nMurder"
+text 		= "Gouge and Kill"
 scale 		= 0.5,0.5
 font 		= F1
 align 		= 0
@@ -404,7 +404,7 @@ triggerall 	= teamside = 2
 trigger1 		= map(Groove_Style) = 2 && map(Termina.Start)
 removetime	= -1
 layerno 		= 0 
-text 		= "Impossible\nMurder"
+text 		= "Gouge and Kill"
 scale 		= 0.5,0.5
 font 		= F1
 align 		= 1

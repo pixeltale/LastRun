@@ -64,7 +64,7 @@ value 		= 1
 ignorehitpause = 1
 [State -2, Pursuit Cancel - SPECIALS]
 type 		= MapSet
-trigger1 		= stateno = [1000,4000)
+trigger1 		= stateno = [1000,3000)
 trigger1		= (movehit && map(Pursuit) >= 333 || moveguarded && map(Pursuit) >= 666 || map(TERMINA.ACTIVE))
 map 			= "PURSUITCANCEL_SPECIALS"
 value 		= 1

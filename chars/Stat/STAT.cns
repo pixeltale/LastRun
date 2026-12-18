@@ -203,10 +203,10 @@ value 		= 0
 ignorehitpause 	= 1
 
 [State -2, Fatal Attraction Tick Down]
-type 		= MapAdd
+type 		= MapSet
 trigger1 		= map(Attraction) > 0 && combocount = 0
 map 			= "Attraction"
-value 		= -1
+value 		= 0
 ignorehitpause 	= 1
 
 [State -2, Lamb To Slaughter - Limiter Reset]

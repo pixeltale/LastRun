@@ -2583,9 +2583,10 @@ trigger1 = 1
 x = 0.9
 
 [State 0, VelSet]
-type = VelSet
-trigger1 = frontedgedist < 10
-x = 0
+type = VelMul
+triggerall = vel x > 0
+trigger1 = frontedgedist <= 10
+x = -0.9
 
 [State -2, P1 Value Set]
 type 		= RootMapSet
@@ -2654,12 +2655,18 @@ trigger1 = (root, stateno = 2101) && root, animelem = 3
 value = 2106
 ignorehitpause = 1
 
-[State -2, P1 Value Set]
+[State -2, Proximity Check]
 type 		= RootMapSet
 trigger1 		= 1
 map 			= "StarDash"
-value 		= abs(rootdist x) < 50
+value 		= abs(rootdist x) < 60
 ignorehitpause 	= 1
+
+[State 0, PalFX]
+type = Trans
+trigger1 = root,map(StarDash)
+trans = addalpha
+alpha = 128, 128
 
 [State 200, 3]
 type = DestroySelf
@@ -2670,7 +2677,7 @@ trigger3 = root, stateno = 2115
 ;----------------------
 ;[A] 236D - Starlight Step
 [Statedef 2115]
-type    		= S
+type    		= A
 movetype		= A
 physics 		= N
 velset 		= 0, 0
@@ -2768,8 +2775,8 @@ pausetime 			= 2,2 + 4 * (movecountered)
 getpower 				= 100
 p2facing				= 1
 ;===============================
-attr 				= S,NA
-hitflag 				= MAFD
+attr 				= S,SA
+hitflag 				= MAF
 guardflag 			= M
 animtype 				= back
 air.animtype 			= back
@@ -2811,7 +2818,7 @@ envshake.phase 		= 0.5
 type = MapAdd
 triggerall = !time
 triggerall = !map(Termina.Active)
-trigger1 = prevstateno = [1000, 4000)
+trigger1 = prevstateno = [1000, 4000) && prevstateno != 2100
 map = "Pursuit"
 value = -333
 

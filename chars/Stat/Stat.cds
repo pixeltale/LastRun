@@ -34,7 +34,7 @@ type = VarSet
 trigger1 = var(1)
 trigger2 = stateno = [1000,3000) && MoveContact
 trigger3 = (stateno = [1000, 1001] || stateno = 2000 ) && animelemno(0) > 3
-trigger4 = stateno = 2100 && animelemno(0) >= 2
+trigger4 = stateno = [2100,2101] && animelemno(0) >= 2
 var(2) = 1
 ignorehitpause = 1
 

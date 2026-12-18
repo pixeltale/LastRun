@@ -1675,7 +1675,7 @@ Clsn2: 3
 2105,0, -6,76, 3, , A1
 2105,1, -6,76, 3, , A1
 
-; A-S2 - Dirty Trick
+; Detonate
 [Begin Action 2106]
 2105,2, -6,76, 2
 Clsn1: 3
@@ -1694,18 +1694,12 @@ Clsn1: 3
 2105,5, -6,76, 3
 
 ; Dirty Trick Explod
-[Begin Action 2106]
-1005,5, -7,1, 2
-1005,7, 141,0, 2, , , 1.2,1
-Interpolate Scale
-Interpolate Offset
-1005,7, 138,0, 20
-Interpolate Blend
-Interpolate Scale
-1005,7, 138,0, 20, , A1
-Interpolate Blend
-Interpolate Offset
-1005,7, 141,0, 2, , AS0D256
+[Begin Action 2107]
+2105,0, -6,76, 2, , A1
+2105,1, -6,76, 2, , AS200D170
+2105,0, -6,76, 2, , AS150D200
+2105,1, -6,76, 2, , AS100D256
+2105,0, -6,76, 2, , AS50D256
 
 ; AS-B - Searing
 [Begin Action 2110]

@@ -2678,7 +2678,7 @@ alpha = 128, 128
 
 [State 200, 3]
 type = DestroySelf
-trigger1 = anim = 2105 && (time = 300|| enemy, combocount) ;Expire Normally or On Hit
+trigger1 = anim = 2105 && (time >= 300|| enemy, combocount) && root, combocount = 0 ;Expire Normally or On Hit
 trigger2 = anim = 2106 && !animtime ;Manual Detonation from 214D
 trigger3 = root, stateno = 2115
 

@@ -146,7 +146,7 @@ value = 191
 
 [State 191, 2] ;Assert this until you want "round 1, fight" to begin
 type = AssertSpecial
-trigger1 = !time
+trigger1 = 1
 flag = Intro
 
 [State 191, 3] ;Change to stand state when done

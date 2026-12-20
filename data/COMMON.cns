@@ -2258,6 +2258,15 @@ anim = 900 + 5*(command = "holddown")
 ctrl = 0
 sprpriority = 2
 
+[State , PosSet]
+type = PosSet
+trigger1 = !time
+y = 0
+[State , 4]
+type = VelSet
+trigger1 = !time
+y = 0
+
 [State 0, NotHitBy]
 type = HitBy
 trigger1 = 1
@@ -2367,7 +2376,6 @@ sound = -1
 darken = 0
 unhittable = 1
 ignorehitpause = 1
-ignorehitpause = 1
 [State 0, Pause]
 type = SuperPause
 triggerall = gethitvar(attr) = SCA,NP, SP, HP
@@ -2399,7 +2407,7 @@ persistent = 1
 [State 1000, 7]
 type = ChangeState
 triggerall = gethitvar(attr) != SCA,NP, SP, HP
-trigger1 = time = 5
+trigger1 = time = 2
 value = 0
 ctrl = 1
 [State 1000, 7]
@@ -3498,7 +3506,7 @@ x = 0
 [State 0, ChangeState] ;Backroll
 type = SelfState
 triggerall = gethitvar(attr) != SCA,HA,HP, HT
-triggerall = command = "HOLD_D"
+triggerall = command = "HOLD_D" && command = "holdback"
 trigger1 = time = 15
 value = 5202
 ctrl = 0
@@ -3580,9 +3588,17 @@ value = 1
 
 [State 5120, 7]
 type = ChangeState
+triggerall = command != "HOLD_D"
 trigger1 = AnimTime = 0
 value = 0 + 11 * command = "holddown"
 ctrl = 1
+
+[State 5120, 7]
+type = ChangeState
+triggerall = command = "HOLD_D"
+trigger1 = AnimTime = 0
+value = 900
+ctrl = 0
 
 ;---------------------------------------------------------------------------
 ; Downed get-hit (lying defeated)
@@ -3696,6 +3712,7 @@ trigger1 = time = 5
 value = 5202
 ctrl = 0
 
+
 [State 0, ChangeState] ;Normal Wakeup
 type = SelfState
 trigger1 = time>20
@@ -3754,16 +3771,24 @@ time = 3
 
 [State 5120, 7]
 type = ChangeState
+triggerall = command != "HOLD_D"
 trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
+
+[State 5120, 7]
+type = ChangeState
+triggerall = command = "HOLD_D"
+trigger1 = AnimTime = 0
+value = 900
+ctrl = 0
 
 ;---------------------------------------------------------------------------
 ; Air get-hit (fall recovery in air)
 [Statedef 5210];Air Tech
 type    = A
 movetype = I
-physics = A
+physics = N
 anim = 5210
 ctrl = 0
 facep2 = 1
@@ -3816,12 +3841,26 @@ trigger1 = Time = 0
 x = vel x
 y = -4
 
+[State 5210, 1.0 behavior 2]
+type = VelAdd
+trigger1 = 1
+y = 0.5
+
 [State 5210, 5] ;Land on ground
 type = ChangeState
+triggerall = command != "HOLD_D"
 trigger1 = Vel Y > 0
 trigger1 = Pos Y >= 0
 value = 52 ;Jump land
 ctrl = 1
+
+[State 5120, 7]
+type = ChangeState
+triggerall = command = "HOLD_D"
+trigger1 = Vel Y > 0
+trigger1 = Pos Y >= 0
+value = 900
+ctrl = 0
 
 ;=============================================================================
 
@@ -5593,7 +5632,7 @@ trigger1 = (MAP(PURSUITCANCEL_NORMALS)|| MAP(PURSUITCANCEL_SPECIALS))
 [State -1, PARRY]
 type = ChangeState
 value = 900 + 10*statetype = A
-triggerall = command = "D" || (prevstateno = 5120 || stateno = 140) && command = "HOLD_D" || (prevstateno = 905 || prevstateno = 915) && command = "D" 
+triggerall = command = "D" || (prevstateno = 5120 || stateno = 140 || stateno = 5120) && command = "HOLD_D" || (prevstateno = 905 || prevstateno = 915) && command = "D" 
 trigger1 = ctrl
 ignorehitpause = 1
 

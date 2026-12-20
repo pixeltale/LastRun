@@ -231,21 +231,25 @@ name = "HOLD_A"
 command = /a
 time = 1
 buffer.time = 0
+buffer.hitpause = 0
 [Command]
 name = "HOLD_B"
 command = /b
 time = 1
 buffer.time = 0
+buffer.hitpause = 0
 [Command]
 name = "HOLD_C"
 command = /c
 time = 1
 buffer.time = 0
+buffer.hitpause = 0
 [Command]
 name = "HOLD_D"
 command = /d
 time = 1
 buffer.time = 0
+buffer.hitpause = 0
 [Command]
 name = "HOPMOD"
 command = /x

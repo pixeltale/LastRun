@@ -18,11 +18,11 @@
     },
     "netplayversus": {
       "playtime": 0,
-      "clear": 12,
+      "clear": 40,
       "clearcount": {
-        "stat": 1,
-        "eden": 7,
-        "gash": 4
+        "stat": 8,
+        "eden": 26,
+        "gash": 6
       }
     }
   }

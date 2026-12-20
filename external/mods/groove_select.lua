@@ -106,7 +106,7 @@ local function f_getGrooveList(charRef)
 	return nil
 end
 
-local function f_initMenuState(side)
+local function f_resetMenuState(side)
 	grooveSelect.menu[side] = {
 		active = false,
 		member = 0,
@@ -115,7 +115,10 @@ local function f_initMenuState(side)
 		list = nil,
 		cursorIdx = 1,
 	}
-	grooveSelect.t_selected[side] = {}
+end
+
+local function f_clearSelections()
+	grooveSelect.t_selected = { {}, {} }
 end
 
 -- Resolve per-member motif tables (p3/p4/..), fallback to p1/p2 when undefined.
@@ -213,7 +216,6 @@ local function f_grooveMenu(side, cmd, player, member)
 
 	elseif getInput(cmd, keyCancel) then
 		sndPlay(motif.Snd, m.groove_select.cursor.cancel[1], m.groove_select.cursor.cancel[2])
-		grooveSelect.t_selected[side][member] = nil
 		ms.active = false
 
 		-- Restore t_selTemp so the character portrait reverts to "hovering" state,
@@ -266,6 +268,7 @@ start.f_selectMenu = function(side, cmd, player, member, selectState)
 
 		local list = f_getGrooveList(selRef)
 		if not list or #list == 0 then
+			grooveSelect.t_selected[side][member] = nil
 			return newState, needUpdate
 		end
 
@@ -275,7 +278,17 @@ start.f_selectMenu = function(side, cmd, player, member, selectState)
 		ms.player = player
 		ms.charRef = selRef
 		ms.list = list
+
 		ms.cursorIdx = 1
+		local prev = grooveSelect.t_selected[side][member]
+		if prev then
+			for i, g in ipairs(list) do
+				if g.name == prev.name then
+					ms.cursorIdx = i
+					break
+				end
+			end
+		end
 
 		return GROOVE_STATE, needUpdate
 	end
@@ -284,7 +297,7 @@ start.f_selectMenu = function(side, cmd, player, member, selectState)
 end
 
 hook.add("start.f_selectReset.side", "groove_select_reset", function(side, hardReset)
-	f_initMenuState(side)
+	f_resetMenuState(side)
 end)
 
 function grooveSelect.getSelected(side, member)
@@ -293,11 +306,19 @@ end
 
 local function f_init()
 	f_loadGlobalGrooves()
-	f_initMenuState(1)
-	f_initMenuState(2)
+	f_resetMenuState(1)
+	f_resetMenuState(2)
 end
 
 f_init()
+
+local _enterNetPlay = enterNetPlay
+if type(_enterNetPlay) == "function" then
+	enterNetPlay = function(...)
+		f_clearSelections()
+		return _enterNetPlay(...)
+	end
+end
 
 hook.add("start.f_selectLoading.member", "groove_map_set", function(v)
 	if v.maps == nil then
@@ -312,7 +333,7 @@ hook.add("start.f_selectLoading.member", "groove_map_set", function(v)
 		side = 1
 	end
 	member = ((v.pn - side) / 2) + 1 -- calculate member from pn and side
-	
+
 	if grooveSelect and grooveSelect.t_selected and grooveSelect.t_selected[side] and grooveSelect.t_selected[side][member] and grooveSelect.t_selected[side][member].map_name ~= nil then
 		v.maps[string.lower(grooveSelect.t_selected[side][member].map_name)] = tonumber(grooveSelect.t_selected[side][member].map_value or "0")
 		printConsole(grooveSelect.t_selected[side][member].map_name .. " = " .. tonumber(grooveSelect.t_selected[side][member].map_value or "0"), false)

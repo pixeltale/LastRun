@@ -146,6 +146,14 @@ triggerall = command = "214D"
 triggerall = statetype != A && stateno != [2100, 3000) && !numhelper(2101) && !map(NOPCANCEL)
 triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
 trigger1 = var(2)
+[State -1, A GEAR - BALL - Forward Set]
+type = ChangeState
+value = 2099
+triggerall = map(Groove_Style) = 1 && !numhelper(2105)
+triggerall = command = "236D"
+triggerall = statetype != A && stateno != [2100, 3000) && !numhelper(2101) && !map(NOPCANCEL)
+triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
+trigger1 = var(2)
 [State -1, A GEAR - BALL]
 type = ChangeState
 value = 2101
@@ -234,18 +242,20 @@ triggerall = command = "[4]6C"
 triggerall = statetype != A && power >= 500
 trigger1 = var(1)
 ;[4]86A
-[State -1, Crouching Heavy]
+[State -1, Starlight Slaughter Lamb A]
 type = ChangeState
 value = 1015
 triggerall = command = "[4]86A"
 triggerall = statetype = A
+triggerall = pos y < -50 || vel y > 0 || combocount
 trigger1 = var(1)
 ;[4]86B
-[State -1, Crouching Heavy]
+[State -1, Starlight Slaughter Lamb B]
 type = ChangeState
 value = 1016
 triggerall = command = "[4]86B"
 triggerall = statetype = A
+triggerall = pos y < -50 || vel y > 0 || combocount
 trigger1 = var(1)
 
 ;===========================================================================

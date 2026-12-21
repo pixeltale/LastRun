@@ -180,7 +180,7 @@ if player(2), map(CamResetTimer) = 0 {
 }
 
 # Skip round and fight calls
-	if roundState < 2 {
+	if roundState < 2 && gamemode = "Training" {
 		assertSpecial{flag: skipRoundDisplay; flag2: skipFightDisplay}
 	}
 

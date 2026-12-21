@@ -86,3 +86,23 @@ trialstep.2.stateno = 1015
 trialstep.3.text = Territory Lord (623B)
 trialstep.3.glyphs = _DSF^B
 trialstep.3.stateno = 1021
+
+[TrialDef, Intermediate Link Combo]
+trial.difficulty = Intermediate
+trial.textbox = Link Link Link
+
+trialstep.1.text = Crouching Light
+trialstep.1.glyphs = _D^A
+trialstep.1.stateno = 400
+
+trialstep.2.text = Crouching Light
+trialstep.2.glyphs = _D^A
+trialstep.2.stateno = 400
+
+trialstep.3.text = Crouching Light
+trialstep.3.glyphs = _D^A
+trialstep.3.stateno = 400
+
+trialstep.4.text = Crouching Heavy
+trialstep.4.glyphs = _D^C
+trialstep.4.stateno = 420

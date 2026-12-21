@@ -3,8 +3,12 @@
     "chars/eden/eden.def": {
       "speedrun": [],
       "trials": {
+        "Intermediate Link Combo": {
+          "besttime": 477,
+          "cleared": true
+        },
         "Retribution Combo": {
-          "besttime": 322,
+          "besttime": 312,
           "cleared": true
         },
         "Simple Chain Combo": {

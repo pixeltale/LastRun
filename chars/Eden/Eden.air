@@ -1991,6 +1991,13 @@ Interpolate Blend
 Interpolate Scale
 3300,0, 0,0, 30, , A1, 1.05,0.95
 
+; Dissipate
+[Begin Action 3206]
+3300,0, 0,0, 25, , A1
+Interpolate Blend
+Interpolate Scale
+3300,0, 0,0, 25, , AS0D256, 0.2,1.4
+
 ; Termina Activation
 [Begin Action 4000]
 Clsn2Default: 1

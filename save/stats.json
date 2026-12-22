@@ -1,15 +1,15 @@
 {
-  "playtime": 0,
+  "playtime": 89.88,
   "modes": {
     "training": {
       "playtime": 0,
       "clear": 0
     },
     "freebattle": {
-      "playtime": 0,
-      "clear": 6,
+      "playtime": 89.88,
+      "clear": 7,
       "clearcount": {
-        "eden": 6
+        "eden": 7
       }
     },
     "trials": {

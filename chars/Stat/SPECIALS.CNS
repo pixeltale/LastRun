@@ -20,7 +20,7 @@ ignorehitpause 	= 1
 type 		= MapSet
 trigger1 		= movehit && map(ComboStateCheck)
 map 			= "P2"
-value 		= 0.85	;85% DMG For next hit
+value 		= 0.80	;85% DMG For next hit
 ignorehitpause 	= 1
 persistent = 0
 [State -2, P2 Accumulation - Scale]
@@ -123,14 +123,14 @@ sprpriority 	= 2
 [State -2, P1 Value Set]
 type 		= MapSet
 trigger1 		= movehit && !map(ComboStateCheck)
-map 			= "P1"
+map 			= "P1"	
 value 		= 0.90	;100% Starting DMG
 ignorehitpause 	= 1
 [State -2, P2 Value Set]
 type 		= MapSet
 trigger1 		= movehit && map(ComboStateCheck)
 map 			= "P2"
-value 		= 0.90	;85% DMG For next hit
+value 		= 0.80	;85% DMG For next hit
 ignorehitpause 	= 1
 persistent = 0
 [State -2, P2 Accumulation - Scale]
@@ -489,7 +489,7 @@ value = 11
 ctrl = 1
 
 ;----------------------
-;j46A
+;j486A
 [Statedef 1015]
 type    		= A
 movetype		= A
@@ -517,7 +517,7 @@ physics = A
 type 		= MapSet
 trigger1 		= movehit && !map(ComboStateCheck)
 map 			= "P1"
-value 		= 0.85	;90% Starting DMG
+value 		= 0.75	;90% Starting DMG
 ignorehitpause 	= 1
 [State -2, P2 Value Set]
 type 		= MapSet
@@ -642,7 +642,7 @@ value = 52
 ctrl = 0
 
 ;----------------------
-;j46B
+;j486B
 [Statedef 1016]
 type    		= A
 movetype		= A
@@ -670,7 +670,7 @@ physics = A
 type 		= MapSet
 trigger1 		= movehit && !map(ComboStateCheck)
 map 			= "P1"
-value 		= 0.85	;90% Starting DMG
+value 		= 0.75	;90% Starting DMG
 ignorehitpause 	= 1
 [State -2, P2 Value Set]
 type 		= MapSet
@@ -1229,7 +1229,7 @@ trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
 
-;[LS] >8A My High
+;[LS] >8A Heaven's Tear
 [Statedef 1035]
 type    		= S
 movetype		= A
@@ -1467,7 +1467,7 @@ trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
 
-; [LS] >6B Neverender
+; [LS] >6B Pony
 [Statedef 1045]
 type    		= S
 movetype		= A
@@ -1664,7 +1664,7 @@ trigger1 = AnimTime = 0 && pos y >= 0
 value = 0
 ctrl = 1
 
-; [LS] >8B Telepatija
+; [LS] >8B T.B.B.M
 [Statedef 1050]
 type    		= S
 movetype		= A

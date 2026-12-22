@@ -5522,9 +5522,17 @@ value = 1
 ignorehitpause = 1
 [State 0, MapSet] ;START
 type = MapSet
+triggerall = enemy, movetype = H || prevstateno != [200, 4000]
 trigger1 = map(TERMINA.ACTIVE)
 map = "TERMINA.TIME"
 value = 600
+ignorehitpause = 1
+[State 0, MapSet] ;START
+type = MapSet
+triggerall = enemy, movetype != H && prevstateno = [200, 4000]
+trigger1 = map(TERMINA.ACTIVE)
+map = "TERMINA.TIME"
+value = 300
 ignorehitpause = 1
 [State 0, MapSet] ;START
 type = MapSet
@@ -5729,6 +5737,8 @@ ignorehitpause 	= 0
 
 
 [Statedef -2]
+
+
 
 [State -2, Dynamic Shadows]
 type = palfx
@@ -5978,6 +5988,19 @@ trigger1 = combocount = 0 && enemy, movetype != H
 trigger1 = map(Pursuit) < 999
 map = "Pursuit"
 value = 5
+ignorehitpause = 1
+
+[State 0, MapSet]
+type = MapSet
+trigger1 = map(TERMINA.ACTIVE) && roundstate = 3
+map = "TERMINA.TIME"
+value = 0
+ignorehitpause = 1
+[State 0, MapSet]
+type = MapSet
+trigger1 = map(TERMINA.ACTIVE) && roundstate = 3
+map = "PURSUIT"
+value = 0
 ignorehitpause = 1
 
 ;======================================

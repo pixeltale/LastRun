@@ -5637,3 +5637,4 @@ Welcome to I.K.E.M.E.N GO engine! (%s - %s)
 	_AIROK = 142,0 ; AIR OK
 	_THROW = 143,0 ; Throw
 	_COUNTER = 144,0 ; Counter
+	_EVA = 145,0 ; Evanesence

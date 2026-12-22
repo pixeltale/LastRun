@@ -3,31 +3,31 @@
 Hardlight Jam            						_MASH ^C
    <#bbbbbb>A multi-hit ball of lightning. Can only be done
    after C Normals.</>
-Scandalous           						_AIR_^C
+Scandalous           						_AIR^C
    <#bbbbbb>A split kick attack targeting both sides. Can
    only be performed from a neutral jump.</>
 <#f0f000>THROWS</>
-Dark Blue   								[_B/_F]_+^A +^B
+Dark Blue   								[_B/_F]_+^A_+^B
 
 <#f0f000>SPECIAL MOVES</>
-Zanjan Avantura_EX						_QDB^A/^B/^C
+Zanjan Avantura_EX						_QDB^A_`^B_`^C
    <#bbbbbb>A powerful gut punch. Initiates Lamb to Slaughter.
    A Version is fast.
    B Version is slow and high damage. 
       Can be held to draw the opponent in
       and can be feinted with D.
    C Version is fast and high damage.</>
-Starlight Slaughter Lamb_EX							~B_F^A/^B/^C
+Starlight Slaughter Lamb_EX							~B_F^A _`^B_`^C
    <#bbbbbb>A sliding kick with the ability to go under many attacks.
    A version is fast. 
    B version is slower and more active. 
    EX is fast, multi-hitting, and ends in an air raid launcher.</>
-Moonlight Slaughter Lamb_EX_AIR							~B_HUF^A/^B/^C
+Moonlight Slaughter Lamb_EX_AIR							~B_HUF^A_`^B_`^C
    <#bbbbbb>A rapid divekick that must be blocked standing.
    A version hits at a shallow angle.
    B version flies more horizontally. [R]
    EX is ken carson goomba. [R] (Midcombo)</>
-Violent Response, Insane Caller_EX								_HCB_F^A/^B/^C
+Violent Response, Insane Caller_EX								_HCB_F^A_`^B_`^C
    <#bbbbbb>A command grab
    A/B are grippy!
    EX inflicts wallcrush.</>
@@ -56,17 +56,20 @@ Rio Trash Girl								_D^B
    <#bbbbbb>A quick hop into a low kick.</>
 
 <#f0f000>LASTRIDE</>
-Evanescence							_QDB_F_QFU^A/^B/^C
+Evanescence							_QDB_F_QFU^A_`^B_`^C
 
 <#f0f000>ALTERNATIVE SPECIAL MOVES: A-GEAR</>
-ELEKTROSTATIKA						_QDB^D
-   <#bbbbbb>A projectile spawns a set distance away from Stat.</>
+ELEKTROSTATIKA						_QDB^D _`_QDF^D _`_D_D^D
+   <#bbbbbb>A projectile spawns in front of Stat.
+   Distance depends on input</>
 _!Detonation								_QDB^D
    <#bbbbbb>The ball explodes.</>
 _!Starlight Step (Cancel)								_F^D
    <#bbbbbb>The ball explodes.</>
 Starlight Step_AIROK 					_QDF^D
-   <#bbbbbb>While near the ball projectile, Stat can fly forward with a burst of speed.</>
+   <#bbbbbb>While near the ball projectile, Stat can
+   fly forward with a burst of speed. Launching her
+   opponent on contact.</>
 
 <#f0f000>LASTRIDE: ALTERNATIVES</>
 Not implemented Yet

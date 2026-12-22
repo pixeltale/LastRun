@@ -388,7 +388,7 @@ persistent 		= 0
 type = HitDef 
 trigger1 	= !MoveContact && !MoveReversed
 attr = S, SA
-damage 			= 30 * map(P4), 10
+damage 			= 40 * map(P4), 10
 guardflag 		= M
 hitflag 			= MAF
 pausetime 		= 8, 8
@@ -403,7 +403,7 @@ down.hittime 		= 15
 ground.velocity 	= -3, -5
 guard.ctrltime 	= 5
 guard.slidetime	= 5
-air.velocity 		= -3, ((-2.5/map(JuggleScale)) - 1*(PrevStateNo = 1010))
+air.velocity 		= -3, ((-2.5/map(JuggleScale)) - 1*(PrevStateNo = 1010)) - sysvar(1)
 envshake.time 		= 0
 fall				= 1
 air.fall 			= 1
@@ -484,7 +484,7 @@ trigger1	= !MoveContact && !MoveReversed
 attr 		= S, NA
 animtype 		= Hard
 air.animtype 	= back
-damage 		= 35, 10
+damage 		= 55, 10
 hitflag 		= MAF
 guardflag 	= H
 pausetime 	= 12,12 + 2 * (enemy, movetype = A)
@@ -722,8 +722,6 @@ envshake.phase 	= 1
 getpower 			= 150
 id				= 1
 missonoverride			= 0
-
-
 
 ;RETRIBUTION ---------------------------------------+
 [State 0, Zoom]
@@ -978,7 +976,7 @@ down.hittime 		= 15
 ground.velocity 	= -4, -8
 guard.ctrltime 	= 4
 guard.slidetime	= 4
-air.velocity 		= -4, -5/ map(JuggleScale)
+air.velocity 		= -4, (-5/ map(JuggleScale)) - 1
 envshake.time 		= 0
 fall				= 1
 air.fall 			= 1
@@ -3261,5 +3259,27 @@ time = 10
 type = Changestate
 trigger1 = sysvar(1) = 10
 trigger2 = frontedgedist < -100
-value = 1007
+trigger3 = enemy, combocount
+value = 3206
 ignorehitpause = 1
+
+;Super Disspate
+[Statedef 3206]
+type    		= U
+movetype		= A
+physics 		= N
+velset 		= vel x, 0
+ctrl 		= 0
+anim 		= 3206
+facep2 		= 0
+poweradd 		= 0
+sprpriority 	= 10
+
+[State 0, VelMul]
+type = VelMul
+trigger1 = 1
+x = 0.8
+
+[State 200, 3]
+type = DestroySelf
+trigger1 = !animtime

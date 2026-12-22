@@ -234,6 +234,7 @@ triggerall = combocount && enemy, vel y > 0 && enemy, stateno != [5235,5238]
 triggerall = anim = 1001
 trigger1 = animelemno(0) > 1 && animelemno(0) < 3
 y = 0.6
+x = 0.8
 redirectid = enemy, id
 [State 0, PlayerPush]
 type = PlayerPush
@@ -2500,6 +2501,23 @@ value = 0
 ctrl = 1
 
 ;----------------------
+;[A] 22D - Ball Set!
+[Statedef 2098]
+type    		= S
+movetype		= A
+physics 		= S
+velset 		= vel x * 0.5, 0
+ctrl 		= 0
+anim 		= 2100
+facep2 		= 1
+poweradd 		= 0
+sprpriority 	= 2
+[State 200, 3]
+type = ChangeState
+trigger1 = 1
+value = 2100
+ctrl = 1
+;----------------------
 ;[A] 236D - Ball Set!
 [Statedef 2099]
 type    		= S
@@ -2533,6 +2551,7 @@ sprpriority 	= 2
 type = MapAdd
 triggerall = !time
 triggerall = !map(Termina.Active)
+triggerall = prevstateno != [2098,2099]
 trigger1 = prevstateno = [1000, 4000)
 map = "Pursuit"
 value = -333
@@ -2597,7 +2616,7 @@ ctrl = 1
 type    		= U
 movetype		= A
 physics 		= N
-velset 		= 8 + 10 *(root, prevstateno = 2099), 0
+velset 		= 15 + 16 *(root, prevstateno = 2099) - 6*(root, prevstateno = 2098), 0
 ctrl 		= 0
 anim 		= 2105
 facep2 		= 0
@@ -2620,7 +2639,7 @@ x = 0.9
 [State 0, VelSet]
 type = VelMul
 triggerall = vel x > 0
-trigger1 = frontedgedist <= 10
+trigger1 = stagefrontedgedist <= 10
 x = -0.9
 
 [State -2, P1 Value Set]

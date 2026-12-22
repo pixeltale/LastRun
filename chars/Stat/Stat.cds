@@ -146,11 +146,19 @@ triggerall = command = "214D"
 triggerall = statetype != A && stateno != [2100, 3000) && !numhelper(2101) && !map(NOPCANCEL)
 triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
 trigger1 = var(2)
-[State -1, A GEAR - BALL - Forward Set]
+[State -1, A GEAR - BALL - Far Set]
 type = ChangeState
 value = 2099
 triggerall = map(Groove_Style) = 1 && !numhelper(2105)
 triggerall = command = "236D"
+triggerall = statetype != A && stateno != [2100, 3000) && !numhelper(2101) && !map(NOPCANCEL)
+triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
+trigger1 = var(2)
+[State -1, A GEAR - BALL - Close Set]
+type = ChangeState
+value = 2098
+triggerall = map(Groove_Style) = 1 && !numhelper(2105)
+triggerall = command = "22D"
 triggerall = statetype != A && stateno != [2100, 3000) && !numhelper(2101) && !map(NOPCANCEL)
 triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
 trigger1 = var(2)

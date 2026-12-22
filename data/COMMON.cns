@@ -224,7 +224,7 @@ type = VelSet
 triggerall = sysvar(3) = 1
 triggerall = sysvar(1) = 1
 trigger1 = animtime = 0
-x = cond(prevstateno = 100, const(velocity.runjump.fwd.x), const(velocity.jump.fwd.x))
+x = cond(prevstateno = 100, (vel x * 0.5) + const(velocity.runjump.fwd.x), (vel x * 0.5) + const(velocity.jump.fwd.x))
 y = const(velocity.jump.y) * const(hop.height)
 
 [State 40, 4] ;Neutral Hop
@@ -5013,8 +5013,8 @@ y = 1
 type = Explod
 trigger1 = Time = 1
 anim = F60
-postype = none
-pos = pos x + camerapos x, 0
+postype = p1
+pos = 0, 0
 sprpriority = -1
 ownpal = 1
 

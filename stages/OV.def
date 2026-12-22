@@ -260,6 +260,7 @@ start = 75, 260
 tileSpacing = 0, 0
 delta = 0.667, 0.667
 mask = 1
+trans = add
 
 [BG Buildings]
 type = normal

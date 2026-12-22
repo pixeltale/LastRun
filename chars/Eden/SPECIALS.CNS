@@ -636,7 +636,7 @@ ignorehitpause 	= 1
 type 		= MapSet
 trigger1 		= movehit && map(ComboStateCheck)
 map 			= "P2"
-value 		= 0.85	;84% DMG For next hit
+value 		= 0.80	;84% DMG For next hit
 ignorehitpause 	= 1
 persistent = 0
 [State -2, P2 Accumulation - Scale]
@@ -646,7 +646,6 @@ map 			= "Accumulation"
 value 		= Map(Accumulation) * map(P2)
 ignorehitpause 	= 1
 persistent 		= 0
-
 
 [State 200, 1]
 type = HitDef 
@@ -669,7 +668,7 @@ down.hittime 		= 15
 ground.velocity 	= -6, -6
 guard.ctrltime 	= 5
 guard.slidetime	= 5
-air.velocity 		= -6, -2 / map(JuggleScale)
+air.velocity 		= -6, -1.5 / map(JuggleScale)
 envshake.time 		= 0
 fall				= 1
 air.fall 			= 1

@@ -252,6 +252,15 @@ tile = 1, 1
 tileSpacing = 0, 0
 mask = 1
 
+[BG Wall]
+type = normal
+spriteNo = 0, 5
+layerNo = 0
+start = 75, 260
+tileSpacing = 0, 0
+delta = 0.667, 0.667
+mask = 1
+
 [BG Buildings]
 type = normal
 spriteNo = 0, 2
@@ -290,6 +299,4 @@ tile = 1, 0
 tilespacing = 0, 0
 width = 775, 1141; 0.8667, 1.2667
 mask = 1
-
-
 

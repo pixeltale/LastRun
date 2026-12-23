@@ -1548,7 +1548,7 @@ poweradd 		= 0
 type 		= MapSet
 trigger1 		= movehit && !map(ComboStateCheck)
 map 		= "P1"
-value 		= 0.90	;90% Starting DMG
+value 		= 0.80	;90% Starting DMG
 ignorehitpause 	= 1
 [State -2, P2 Value Set]
 type 		= MapSet
@@ -1581,15 +1581,16 @@ sparkxy 		= 0,0
 hitsound   	= 5,2
 guardsound 			= 6,0
 air.type		= LOW
-ground.type 	= trip
-ground.slidetime 	= 999
-ground.hittime  	= 99
+ground.type 	= low
+ground.slidetime 	= 20
+ground.hittime  	= 20
 air.hittime  		= 999
 down.hittime 		= 32
-ground.velocity 	= -7, -4
+ground.velocity 	= -7
 guard.velocity		= -7
-fall 			= 1
-air.velocity 		= -6,-3 / map(JuggleScale)
+fall 			= 0
+air.fall			= 1
+air.velocity 		= -6,-3 
 fall.yvelocity 		= 0
 down.velocity 		= -2,-7
 down.hittime 		= 999
@@ -1602,7 +1603,7 @@ envshake.time 			= 15
 envshake.freq 			= 15
 envshake.ampl 			= 4
 envshake.phase 		= 0.5
-getpower 			= 120 * map(P4)
+getpower 			= 40 * map(P4)
 
 [State 630, 2]
 type = HitDef 
@@ -1619,16 +1620,17 @@ sparkno 		= 3
 sparkxy 		= -10,-45
 hitsound   	= 5,4
 guardsound 	= 6,0
-ground.type 	= TRIP
+ground.type 	= low
 air.type		= TRIP
 animtype 		= medium
 ground.slidetime 	= 14
 ground.hittime  	= 999
 ground.velocity 	= -20,-11
-air.velocity 		= -20,-10
+air.velocity 		= -20,-10 / map(JuggleScale)
 air.hittime 		= 999
 fall 			= 1
 fall.yvelocity 	= 0
+air.fall			= 1
 guard.slidetime 	= 14
 guard.ctrltime 	= 14
 envshake.time 	= 8
@@ -1679,7 +1681,7 @@ poweradd 		= 0
 type 		= MapSet
 trigger1 		= movehit && !map(ComboStateCheck)
 map 			= "P1"
-value 		= 0.90	;90% Starting DMG
+value 		= 0.80	;90% Starting DMG
 ignorehitpause 	= 1
 [State -2, P2 Value Set]
 type 		= MapSet
@@ -1846,7 +1848,7 @@ pos = 200,-100
 [State 0]
 type 	= HitDef 
 ;p2facing 	= 1
-triggerall = !map(VIPER_GB)
+triggerall = !map(VIPER_GB) && sysvar(1)
 trigger1	= animelem = 6 && enemy, gethitvar(chainID) = 1
 attr 		= S, NA
 animtype 		= Hard
@@ -1877,7 +1879,7 @@ id					= 2
 [State 0]
 type 	= HitDef 
 ;p2facing 	= 1
-triggerall = map(VIPER_GB)
+triggerall = map(VIPER_GB) || !sysvar(1)
 trigger1	= animelem = 6 && enemy, gethitvar(chainID) = 1
 attr 		= S, NA
 animtype 		= Hard

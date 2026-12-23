@@ -171,7 +171,7 @@ color = 256
 type 				= HitDef
 trigger1 				= !movecontact && !movereversed
 ;===============================
-damage 				= (120 + (40 * map(PunchCharge)))* map(P4)
+damage 				= (100 + (20 * map(PunchCharge)))* map(P4)
 pausetime 			= 14,14 + 2 * map(PunchCharge) + 4 * (movecountered)
 getpower 				= 100 * map(P4) + 60 * map(PunchCharge)
 ;===============================
@@ -1701,7 +1701,7 @@ persistent 		= 0
 type 				= HitDef
 trigger1 				= !MoveContact && !movereversed
 ;===============================
-damage 				= 30
+damage 				= 50 * map(P4)
 pausetime 			= 10,10 + 2 * (enemy, movetype = A)
 getpower 				= 50 * map(P4)
 ;===============================
@@ -2117,7 +2117,7 @@ air.velocity 		= -5,-1.5
 fall.yvelocity 		= 0
 down.velocity 		= -2,-7
 down.hittime 		= 999
-guard.ctrltime 		= 8
+guard.ctrltime 		= 6
 guard.cornerpush.veloff 	= -6
 ;===============================
 envshake.time 			= 15

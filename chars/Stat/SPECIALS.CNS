@@ -2666,6 +2666,7 @@ persistent 		= 0
 [State 200, 1]
 type = HitDef 
 trigger1 	= !MoveContact && !MoveReversed
+p2facing = 1
 attr = SCA, SP
 damage 		= 100 * (root, map(P4)), 5
 animtype 		= light                 ;Animation type: Light, Medium, Heavy, Back (def: Light)

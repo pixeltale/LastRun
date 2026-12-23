@@ -1,5 +1,5 @@
 {
-  "playtime": 89.88,
+  "playtime": 816.67,
   "modes": {
     "training": {
       "playtime": 0,
@@ -17,12 +17,12 @@
       "clear": 0
     },
     "netplayversus": {
-      "playtime": 0,
-      "clear": 40,
+      "playtime": 726.79,
+      "clear": 47,
       "clearcount": {
-        "stat": 8,
-        "eden": 26,
-        "gash": 6
+        "stat": 9,
+        "eden": 27,
+        "gash": 11
       }
     }
   }

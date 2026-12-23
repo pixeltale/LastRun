@@ -1671,23 +1671,23 @@ movetype		= A
 physics 		= S
 velset 		= vel x, 0
 ctrl 		= 0
-anim 		= 1050
+anim 		= 1050 + sysvar(1)
 facep2 		= 1
 poweradd 		= 0
 
 [State -2, P1 Value Set]
 type 		= MapSet
 trigger1 		= movehit && !map(ComboStateCheck)
-map 		= "P1"
+map 			= "P1"
 value 		= 0.90	;90% Starting DMG
 ignorehitpause 	= 1
 [State -2, P2 Value Set]
 type 		= MapSet
 trigger1 		= movehit && map(ComboStateCheck)
-map 		= "P2"
+map 			= "P2"
 value 		= 0.90	;84% DMG For next hit
-ignorehitpause 	= 1
-persistent = 0
+ignorehitpause = 1
+persistent 	= 0
 [State -2, P2 Accumulation - Scale]
 type 		= MapSet
 trigger1 		= movehit
@@ -1701,7 +1701,7 @@ type 	= HitDef
 p2facing 	= 1
 trigger1 	=  !movecontact && !movereversed
 attr 		= S, SA
-damage 		= 150 * map(P4), 50
+damage 		= 120 * map(P4), 50
 animtype  	= Hard
 hitflag 		= MAFD
 guardflag 	= M
@@ -1829,12 +1829,12 @@ envshake.time 			= 15
 envshake.freq 			= 15
 envshake.ampl 			= 4
 envshake.phase 		= 0.5
-getpower 			= 120 * map(P4)
+getpower 				= 20 * map(P4)
 id = 1
 
 [State 0, TargetBind]
 type = TargetBind
-triggerall = animelemno(0) = [3,5]
+triggerall = animelemno(0) = [3,5] && combocount
 trigger1 = enemy, gethitvar(chainid) = 1
 time = 1
 id = -1
@@ -2185,18 +2185,18 @@ type = HitDef
 trigger1 	= time % 3 = 0
 trigger1 	= sysvar(1) < 3
 attr = SCA, SP
-damage 		= 75 * (root, map(P4)), 5
+damage 		= 50 * (root, map(P4)), 5
 animtype 		= light                 ;Animation type: Light, Medium, Heavy, Back (def: Light)
 air.animtype 	= back
 guardflag 	= M
 hitflag 		= MAFD
-pausetime 		= 10, 10
+pausetime 		= 8, 8
 sparkno 			= 1
 sparkxy 			= 0, -10
 hitsound 			= 5, 1
 guardsound 		= 6, 0
-ground.slidetime 	= 20
-ground.hittime  	= 20
+ground.slidetime 	= 5
+ground.hittime  	= 5
 air.hittime  		= 999
 down.hittime 		= 999
 ground.velocity 	= -2

@@ -2346,6 +2346,16 @@ map 		    = "BGDarkTime"
 value 		    = gethitvar(hitshaketime) * 1.25
 ignorehitpause 	= 1
 persistent 		= 1
+[State 0, Mapadd]
+type 		    = MapSet
+trigger1        = 1
+map 		    = "JC"
+value 		    = 0
+ignorehitpause 	= 1
+persistent 		= 1
+redirectid      = enemynear, id
+
+
 [State 0, EnvShake]
 type = EnvShake
 trigger1 = !time
@@ -2465,6 +2475,16 @@ velset = vel x, 0
 anim = 910
 ctrl = 0
 sprpriority = 2
+
+
+[State 0, Mapadd]
+type 		    = MapSet
+trigger1        = 1
+map 		    = "JC"
+value 		    = 0
+ignorehitpause 	= 1
+persistent 		= 1
+redirectid      = enemynear, id
 
 [State 5100, 11]
 type = PosFreeze

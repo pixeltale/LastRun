@@ -169,7 +169,7 @@ trigger1 = var(2)
 type = ChangeState
 value = 2250
 triggerall = map(Groove_Style) = 2
-triggerall = command = "236D"
+triggerall = command = "623D"
 triggerall =  stateno != [2100, 3000) && !numhelper(2101)
 triggerall = stateno != [1000, 3000) || (map(Pursuit) >= 333 || map(Termina.Active))
 trigger1 = var(2)
@@ -185,7 +185,7 @@ trigger1 = var(2)
 type = ChangeState
 value = 2250
 triggerall = map(Groove_Style) = 2
-triggerall = command = "236D"
+triggerall = command = "623D"
 trigger1 = stateno = 2255
 [State -1, B GEAR - TAMPA KING - JWalk Cancel]
 type = ChangeState

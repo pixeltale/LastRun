@@ -27,15 +27,14 @@ Loiter Shot_EX								_QDB^A/^B/^C
    EX is an extremely fast restand.</>
    _!Knockdown								(After A Version) ^A/^B/^C
 Striking Vipers								_HCF^A/^B/^C
-   <#bbbbbb>Gash enters a stance with his Chain.
-   Followups to the stance are empowered
-   by charging the chain.
-   A version is a horizontal swing.
-   Causes a wallbounce when empowered.
-   B Version is a vertical swing.
-   Can be jump canceled when empowered.
-   EX not implemented.
+   <#bbbbbb>Gash enters a stance with his Chain. Followups to
+   the stance are empowered [E] by charging the chain.
+   A version is a horizontal swing. [E] Causes a wallbounce.
+   B Version is a vertical swing. [E] Can be jump canceled.
    Can be braked with D.</>
+_!Backflow								^B
+   <#bbbbbb>Pulls the enemy to the floor,
+   ground-bouncing them.</>
 
 <#f0f000>LASTRIDE</>
 Flamagra Burnout</>		_QDB_QDB_+^A/^B/^C

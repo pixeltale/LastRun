@@ -962,19 +962,19 @@ command = ~D, DF, UF, d
 [Command]
 name = "421A"
 command = ~B, D, DB, a
-time = 6
+steptime = 8
 [Command]
 name = "421B"
 command = ~B, D, DB, b
-time = 6
+steptime = 8
 [Command]
 name = "421C"
 command = ~B, D, DB, c
-time = 6
+steptime = 8
 [Command]
 name = "421D"
-command = ~B, D, DB, x
-time = 6
+command = ~B, D, DB, d
+steptime = 8
 
 [Command]
 name = "214A"

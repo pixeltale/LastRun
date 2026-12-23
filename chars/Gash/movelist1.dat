@@ -26,11 +26,16 @@ Loiter Shot_EX								_QDB^A/^B/^C
    B Version lunges across the screen at high speed. [R]
    EX is an extremely fast restand.</>
    _!Knockdown								(After A Version) ^A/^B/^C
-Untamed_EX								_DSF^A/^B/^C
-   <#bbbbbb>A rising slash attack.
-   A version is fast and launches the opponent close.
-   B Version slower, 2 hits, launches further. [R]
-   EX is wobbly invincible.</>
+Striking Vipers								_HCF^A/^B/^C
+   <#bbbbbb>Gash enters a stance with his Chain.
+   Followups to the stance are empowered
+   by charging the chain.
+   A version is a horizontal swing.
+   Causes a wallbounce when empowered.
+   B Version is a vertical swing.
+   Can be jump canceled when empowered.
+   EX not implemented.
+   Can be braked with D.</>
 
 <#f0f000>LASTRIDE</>
 Flamagra Burnout</>		_QDB_QDB_+^A/^B/^C

@@ -220,6 +220,21 @@ trigger1 = stateno = 2255
 ;triggerall = power >= 500
 ;trigger1 = var(1)
 
+;426A
+[State -1, A Chain]
+type = ChangeState
+value = 1040
+triggerall = statetype != A
+triggerall = command = "426A"
+trigger1 = var(1)
+;426B
+[State -1, B Chain]
+type = ChangeState
+value = 1039
+triggerall = statetype != A
+triggerall = command = "426B"
+trigger1 = var(1)
+
 ;624A
 [State -1, A DP]
 type = ChangeState

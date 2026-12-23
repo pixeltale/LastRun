@@ -184,6 +184,8 @@ trigger1 = stateno = 50 && prevstateno = 2500
 value = 46
 
 
+
+;RESET LIMITERS
 [State -2, Lifetime Set]
 type 		= MapSet
 trigger1 		= statetype != A
@@ -197,6 +199,14 @@ trigger1 		= combocount = 0
 map 			= "EXKickGB"
 value 		= 0
 ignorehitpause = 1
+
+[State -2, Groundbounce Type Set]
+type 			= MapSet
+trigger1 			= combocount = 0
+map 				= "VIPER_GB"
+value 			= 0
+ignorehitpause 		= 1
+persistent 			= 0
 
 [State 0, VelAdd]
 type = VelAdd

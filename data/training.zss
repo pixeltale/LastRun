@@ -27,6 +27,7 @@ Camera{view: fighting;}
 
 
 mapSet {map: "CamResetTimer"; value: 5; redirectid: player(2), id;}
+mapSet {map: "TERMINA.TIME"; value: 0; redirectid: player(1), id;}
 
 if command != "HOLD_R_TRAINING" && command != "HOLD_L_TRAINING"{
 	Zoom{
@@ -127,8 +128,6 @@ if command = "HOLD_L_TRAINING"{
 		}
 	}	
 }
-
-
 
 
 [Statedef +1]

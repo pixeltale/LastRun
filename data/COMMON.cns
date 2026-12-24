@@ -5780,6 +5780,7 @@ value = 1
 type = MapAdd
 trigger1 = combocount && enemy, statetype = A
 trigger1 = enemy, stateno != [5220,5259]
+trigger1 = stateno != [3000, 4999]
 map = "JuggleTime"
 value = 1
 ignorehitpause = 0

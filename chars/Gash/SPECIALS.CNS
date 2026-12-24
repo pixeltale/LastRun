@@ -1840,7 +1840,7 @@ triggerall = animelemno(0) = [3,5] && combocount
 trigger1 = enemy, gethitvar(chainid) = 1
 time = 1
 id = -1
-pos = 200,-100
+pos = 220,-110
 ;ignorehitpause = 
 ;persistent = 
 

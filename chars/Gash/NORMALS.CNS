@@ -151,13 +151,13 @@ sparkxy 				= 0, -85
 hitsound 				= 5,1
 guardsound 			= 6,0
 ;===============================
-ground.hittime 		= 12
-air.hittime 			= 12
+ground.hittime 		= 14
+air.hittime 			= 14
 down.hittime 			= 24
 ground.velocity 		= -6
 air.velocity 			= -2,-1.5 / map(JuggleScale)
 ;===============================
-guard.ctrltime 		= 8
+guard.ctrltime 		= 12
 guard.velocity 		= -10 + 5*(animelem = 3)
 guard.slidetime		= 10
 ground.slidetime		= 12

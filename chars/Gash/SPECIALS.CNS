@@ -904,20 +904,18 @@ movetype		= A
 physics 		= S
 velset 		= vel x, 0
 ctrl 		= 0
-anim 		= 1020
+anim 		= 1020 + 1*(prevstateno = 1019)
 facep2 		= 1
 poweradd 		= 0
 sprpriority 	= 2
 
 [State 0, VelMul]
 type = VelMul
-triggerall = 1020
 trigger1 = animelemno(0) = [1, 2] && statetype = A
 x = 0.9
 y = 0.8
 [State 0, StateTypeSet]
 type = StateTypeSet
-triggerall = 1020
 trigger1 = animelem = 3 || !time && pos y < 0
 statetype = A       ;S,A,C,L
 movetype = A        ;I,A,H
@@ -928,10 +926,9 @@ trigger1 = animelemno(0) = 3
 y = -10
 [State 0, VelSet]
 type = VelSet
-triggerall = 1020
 trigger1 = animelem = 3
 x = 8 + 4 * (prevstateno = 1019)
-y = -4
+y = -2 - 2 * (prevstateno = 1019)
 [State 0, VelSet]
 type = VelAdd
 triggerall = 1020
@@ -940,20 +937,20 @@ y = 0.6
 
 [State 0, ChangeAnim]	;Landing Recovery Animation and Physics
 type = ChangeAnim
-trigger1 = (anim = 1020 || anim = 1025) && pos y >= 0 && statetype = A
-value = 1021
+trigger1 = (anim = [1020,1021] || anim = 1025) && pos y >= 0 && statetype = A
+value = 1022
 [State 0, PosSet]
 type = PosSet
 trigger1 = pos y > 0
 y = 0
 [State 0, VelMul]
 type = VelMul
-trigger1 = anim = 1021
+trigger1 = anim = 1022
 x = 0.85
 y = 0
 [State 0, Turn] ;Flip in landing animation
 type = Turn
-triggerall = anim = 1021
+triggerall = anim = 1022
 trigger1 = p2dist x < 0
 
 [State -2, P1 Value Set]
@@ -1079,7 +1076,7 @@ ignorehitpause = 1
 
 [State 200, 3]
 type = ChangeState
-trigger1 = anim = 1021 && AnimTime = 0
+trigger1 = anim = 1022 && AnimTime = 0
 value = 0
 ctrl = 1
 ;----------------------
@@ -1655,7 +1652,7 @@ persistent 			= 0
 
 [State 200, 3]
 type = ChangeState
-trigger1 = command = "HOLD_B" && movecontact
+trigger1 = command = "HOLD_B" && movecontact = [1, 10]
 value = 1055
 ctrl = 0
 
@@ -1701,6 +1698,45 @@ persistent 		= 0
 [State 430, 2]
 type 	= HitDef 
 p2facing 	= 1
+triggerall	= anim = 1050
+trigger1 	=  !movecontact && !movereversed
+attr 		= S, SA
+damage 		= 80 * map(P4), 20
+animtype  	= Hard
+hitflag 		= MAF
+guardflag 	= M
+pausetime 	= 8, 8 + 2 * (enemy, movetype = A)
+sparkno 		= 2
+sparkxy 		= 0,0
+hitsound   	= 5,2
+guardsound 			= 6,0
+air.type		= LOW
+ground.type 	= trip
+ground.slidetime 	= 999
+ground.hittime  	= 99
+air.hittime  		= 999
+down.hittime 		= 32
+ground.velocity 	= -3, -7
+guard.velocity		= -7
+fall 			= 1
+air.velocity 		= -2,-5 / map(JuggleScale)
+fall.yvelocity 		= 0
+down.velocity 		= -1,-7
+down.hittime 		= 999
+guard.ctrltime 		= 10
+guard.cornerpush.veloff 	= -4
+ground.cornerpush.veloff = 0
+air.cornerpush.veloff	= -5
+;===============================
+envshake.time 			= 15
+envshake.freq 			= 15
+envshake.ampl 			= 4
+envshake.phase 		= 0.5
+getpower 			= 120 * map(P4)
+[State 430, 2]
+type 	= HitDef 
+p2facing 	= 1
+triggerall	= anim = 1051
 trigger1 	=  !movecontact && !movereversed
 attr 		= S, SA
 damage 		= 120 * map(P4), 50
@@ -1758,7 +1794,7 @@ ctrl = 1
 
 [State 200, 3]
 type = ChangeState
-trigger1 = command = "HOLD_B" && movecontact
+trigger1 = command = "HOLD_B" && movecontact = [1, 10]
 value = 1055
 ctrl = 0
 

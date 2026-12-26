@@ -169,7 +169,7 @@ sysvar(3) = 0
 [State 40, 1]
 type = VarSet
 trigger1 = command != "sh_buffer"
-trigger2 = command = "HOPMOD"
+trigger2 = command = "HOLD_E"
 sysvar(3) = 1
 
 [State 40, 1]
@@ -652,6 +652,7 @@ velset      = 0,0
 ctrl        = 0
 anim        = 800
 sprpriority = 2
+facep2      = 1
 
 [State 0, AttackDist]
 type = AttackDist
@@ -3526,7 +3527,7 @@ x = 0
 [State 0, ChangeState] ;Backroll
 type = SelfState
 triggerall = gethitvar(attr) != SCA,HA,HP, HT
-triggerall = command = "HOLD_D" && command = "holdback"
+triggerall = command = "HOLD_E"
 trigger1 = time = 15
 value = 5202
 ctrl = 0
@@ -3727,7 +3728,7 @@ y = 0
 
 [State 0, ChangeState] ;Backroll
 type = SelfState
-triggerall = command = "HOLD_D"
+triggerall = command = "HOLD_E"
 trigger1 = time = 5
 value = 5202
 ctrl = 0
@@ -3740,54 +3741,41 @@ value = 5120
 ctrl = 0
 
 ;---------------------------------------------------------------------------
-; Backroll
-[Statedef 5202] ;Ground Tech
+; Backroll | Clutch | Ground Tech
+[Statedef 5202] 
 type    = S
 movetype= I
 physics = S
 anim = 5125
 facep2 = 1
 
-[State 5120, 1a] ;Get up anim (normal)
-type = ChangeAnim
-triggerall = time = 0
-trigger1 = anim != [5111,5119]
-trigger2 = !SelfAnimExist(5120 + (anim % 10))
-value = 5120
-
-[State 5120, 1b] ;Get up anim (for hit up/diag-up)
-type = ChangeAnim
-triggerall = time = 0
-trigger1 = anim = [5111,5119]
-trigger1 = SelfAnimExist(5120 + (anim % 10))
-value = 5120 + (anim % 10)
-
 [State 5120, 2]
 type = VelSet
+triggerall = command != "holdfwd"
 trigger1 = Time = 0
 x = -15
+[State 5120, 2]
+type = VelSet
+triggerall = command = "holdfwd"
+trigger1 = Time = 0
+x = 15
 
-[State 0, PalFXWiz]
-type = PalFX
+[State 0, PlayerPush]
+type = PlayerPush
 trigger1 = 1
+value = 0
+
+[State 5210, 1] ;Blink white
+type = PalFX
+trigger1 = Time
 time = 1
-add = 50,50,250
-mul = 256,256,256
-sinadd = -80,-80,-8,1
-invertall = 0
-color = 0
+add = cond(128 - time*8 >= 0, 128 - time*8, 0),cond(128 - time*8 >= 0, 128 - time*8, 0),cond(128 - time*8 >= 0, 128 - time*8, 0)
 
 [State 5120, 3]
-type = NotHitBy
-trigger1 = 1
-value = SCA
+type = HitBy
+trigger1 = time = [0,5]
+value = , AT
 time = 1
-
-[State 5120, 6] ;Can't be hit right after getting up (short time)
-type = NotHitBy
-trigger1 = AnimTime = 0
-value2 = SCA
-time = 3
 
 [State 5120, 7]
 type = ChangeState
@@ -5757,8 +5745,10 @@ ignorehitpause 	= 0
 
 
 [Statedef -2]
-
-
+[State 52, 3]
+type = CtrlSet
+trigger1 = roundstate = [0, 1]
+value = 0
 
 [State -2, Dynamic Shadows]
 type = palfx
@@ -7165,10 +7155,6 @@ value = MAP(quoteNum)
 
 [statedef -4]
 
-[State 52, 3]
-type = CtrlSet
-trigger1 = roundstate = [0, 1]
-value = 0
 
 ;===============================================================================
 ; ------- Retribution --------

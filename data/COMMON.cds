@@ -57,11 +57,11 @@ command = d
 time = 1
 buffer.time = 4
 [Command]
-name = "F"
+name = "E"
 command = x
 time = 1
 [Command]
-name = "E"
+name = "F"
 command = y
 time = 1
 [Command]
@@ -257,8 +257,9 @@ time = 1
 buffer.time = 0
 [Command]
 name = "HOLD_E"
-command = /y
+command = /x
 time = 1
+buffer.time = 0
 [Command]
 name = "holds"
 command = /s

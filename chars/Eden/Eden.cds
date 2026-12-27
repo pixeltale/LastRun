@@ -78,6 +78,7 @@ ignorehitpause = 1
 
 ;===========================================================================
 ;---------------------------------------------------------------------------
+
 ;Run
 [State -1, Dash]
 type = ChangeState
@@ -129,11 +130,6 @@ triggerall = power >= 1000 || map(TERMINA.ACTIVE) > 0 && (var(2) || map(Termina.
 triggerall = command = "236236A" || command = "236236B" || command = "236236C"
 triggerall = statetype != A
 trigger1 = var(2) || stateno = [3000,3010]
-
-
-
-
-
 
 ;===========================================================================
 ;ALTERNATIVE SPECIALS

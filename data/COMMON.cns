@@ -2247,6 +2247,64 @@ type = ChangeState
 trigger1 = Time = 0
 value = 0
 
+;---------------------------------------------------------------------------
+;Charge Pursuit
+[Statedef 750]
+type    		= S
+movetype		= A
+physics 		= N
+juggle  		= 0
+poweradd		= 0
+ctrl 		= 0
+velset 		= 0,0
+anim 		= 750
+sprpriority 	= -5
+facep2 		= 1
+
+[State 0, PlayerPush]
+type = PlayerPush
+trigger1 = 1
+value = 0
+
+[State 5120, 2]
+type = VelSet
+triggerall = command != "holdback"
+trigger1 = !time
+x = 6
+[State 5120, 2]
+type = VelSet
+triggerall = command = "holdback"
+trigger1 = !time
+x = -6
+
+[State 0, ChangeAnim]
+type = ChangeAnim
+triggerall = anim != 760
+trigger1 = vel x < 0
+value = 760
+
+[State 0, PalFXWiz]
+type = PalFX
+trigger1 = time = [0, 10]
+time = 1
+add = 10,10,100
+mul = 256,256,256
+sinadd = 20,0,20,30
+invertall = 0
+color = 0
+
+[State 5120, 3]
+type = HitBy
+trigger1 = time = [0,10]
+value = ,AT
+time = 1
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = animtime = 0
+value = 0
+ctrl = 1
+
 ;======================================================================================
 ;PARRY SECTION                                                                       []
 ;=====================================================================================
@@ -5634,6 +5692,14 @@ value = 4000
 triggerall = command = "TERMINA"
 triggerall = statetype != A && stateno < 3000 && movetype != H
 trigger1 = MAP(pursuit.MAX)
+
+;Roll
+[State -1, Dash]
+type = ChangeState
+value = 750
+triggerall = command = "E"
+triggerall = statetype != A
+trigger1 = ctrl
 
 [State -1, Pursuit Dash Cancel]
 type = ChangeState

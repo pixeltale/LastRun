@@ -60,6 +60,7 @@ buffer.time = 4
 name = "E"
 command = x
 time = 1
+buffer.time = 4
 [Command]
 name = "F"
 command = y

@@ -983,7 +983,7 @@ attr 	= A, SA
 animtype  	= Light
 air.animtype	 = back
 damage 		= 100 * map(P4)
-hitflag 		= MAFD
+hitflag 		= MAF
 guardflag 	= M
 pausetime 	= 10,10
 sparkno 		= 1
@@ -1016,10 +1016,10 @@ p2facing = 1
 triggerall = MAP(RETRIBUTION)
 trigger1 = !movecontact && !movereversed
 hitonce = 1
-attr = S, SA
+attr = A, SA
 damage = 120, 10
-hitflag = MAFD
-guardflag = MAF
+hitflag = MAF
+guardflag = MA
 pausetime 	= 25,25
 sparkno 		= 3
 sparkxy 		= -10,-45
@@ -1069,7 +1069,7 @@ persistent = 1
 
 [State 0, ChangeState]	;Followup Attack
 type 	= ChangeState
-trigger1 	= (command = "A" || command = "B" || command = "C") && anim = 1020 && (animelemno(0) > 5 || movecontact = [1,10])
+trigger1 	= (command = "A" || command = "B" || command = "C") && anim = [1020,1021] && (animelemno(0) > 5 || movecontact = [1,10])
 value	= 1025
 ignorehitpause = 1
 

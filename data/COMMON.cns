@@ -2252,7 +2252,7 @@ value = 0
 [Statedef 750]
 type    		= S
 movetype		= A
-physics 		= N
+physics 		= C
 juggle  		= 0
 poweradd		= 0
 ctrl 		= 0
@@ -2270,12 +2270,16 @@ value = 0
 type = VelSet
 triggerall = command != "holdback"
 trigger1 = !time
-x = 6
+x = 16
 [State 5120, 2]
 type = VelSet
 triggerall = command = "holdback"
 trigger1 = !time
-x = -6
+x = -16
+[State 5120, 2]
+type = VelMul
+trigger1 = time = [0, 10]
+x = 1.1
 
 [State 0, ChangeAnim]
 type = ChangeAnim
@@ -2303,6 +2307,85 @@ time = 1
 type = ChangeState
 trigger1 = animtime = 0
 value = 0
+ctrl = 1
+
+;---------------------------------------------------------------------------
+; Air Evade
+[Statedef 770] ;Airdash Forward
+type    = A
+physics = A
+anim = 42
+sprpriority = 1
+ctrl = 0
+velset = vel x, vel y
+
+[State 0, Custom Afterimage]
+type = Explod
+trigger1 = time%2=0
+anim = anim
+animelem = animelemno(0)
+animfreeze = 1
+ID = 1000
+postype = none
+pos = pos x+camerapos x,pos y
+facing = facing
+vfacing = 1
+bindtime = 1
+supermovetime = 0
+pausemovetime = 0
+sprpriority = -10
+ontop = 0
+shadow = 0,0,0
+ownpal = 1
+trans = add
+removetime = 20
+palfx.time = 20
+palfx.sinmul = -255,-255,-255,60
+removeongethit = 0
+ignorehitpause = 1
+
+[State 0, VelMul]
+type = VelMul
+trigger1 = time = [0, 2]
+x = 0.5
+y = 0.5
+
+[State 100, 1]
+type = VelSet
+trigger1 = time = 3
+x = 5
+Y = -6
+
+[State - Air Option Limiter - Evade]
+type = mapadd
+trigger1 = time = 0
+map = "AIR_EVA_LIMIT"
+value = 1
+
+[State 0, MapSet] 
+type = MapAdd
+triggerall = !map(Termina.active)
+triggerall = !time
+trigger1 = prevstateno = [200, 4000] || prevstateno = [1000, 4000)
+map = "Pursuit"
+value = -333 - 333 * (enemy, stateno = [150, 153])
+[State 0, MapSet] 
+type = MapAdd
+triggerall = map(Termina.active)
+triggerall = !time
+trigger1 = prevstateno = [200, 4000] || prevstateno = [1000, 4000)
+map = "Termina.Time"
+value = -100 - 100 * (enemy, stateno = [150, 153])
+
+[State 0, CtrlSet]
+type = CtrlSet
+trigger1 = time = 5
+value = 1
+
+[State 0, ChangeState]
+type = ChangeState
+trigger1 = !animtime
+value = 50
 ctrl = 1
 
 ;======================================================================================
@@ -3863,7 +3946,7 @@ facep2 = 1
 type = Explod
 trigger1 = time = 0
 anim = F850
-ID = 8500
+ID = 850
 pos = 0,-45
 postype = p1
 facing = 1
@@ -3874,7 +3957,7 @@ accel = 0,0
 random = 0,0
 removetime = -2
 pausemovetime = 100
-scale = .15,.15
+scale = .25,.25
 sprpriority = -4
 removeongethit = 0
 trans = add
@@ -5693,13 +5776,23 @@ triggerall = command = "TERMINA"
 triggerall = statetype != A && stateno < 3000 && movetype != H
 trigger1 = MAP(pursuit.MAX)
 
-;Roll
-[State -1, Dash]
+;Roll / Evade
+[State -1, Evade]
 type = ChangeState
 value = 750
 triggerall = command = "E"
 triggerall = statetype != A
 trigger1 = ctrl
+
+;Assault / Air Evade
+[State -1, Air Evade]
+type = ChangeState
+value = 770
+triggerall = command = "E"
+triggerall = statetype = A && map(AIR_EVA_LIMIT) = 0
+triggerall = pos y <= -50 && sysvar(3) = 0
+trigger1 = ctrl
+trigger2 = (MoveContact = [1, 5] && stateno < 3000) && (map(Pursuit) >= 333 || map(TERMINA.ACTIVE)) && !map(NOPCANCEL)
 
 [State -1, Pursuit Dash Cancel]
 type = ChangeState
@@ -5971,12 +6064,12 @@ ignorehitpause = 1
 type = Height
 trigger1 = sysvar(3) = 0
 trigger1 = statetype = A
-value = -30, 10
+value = 0, 10
 [State Test]
 type = Height
 trigger1 = sysvar(3) = 1
 trigger1 = statetype = A
-value = -30, 50
+value = -50, 50
 [State Test]
 type = Width
 trigger1 = statetype = A
@@ -7150,6 +7243,12 @@ value = 0
 type 		    = MapSet
 trigger1 		= combocount = 0
 map 			= "DeadzoneUsed"
+value 		    = 0
+
+[State -3, Air Evade Limiter Reset]
+type 		    = MapSet
+trigger1 		= Statetype = S
+map 			= "Air_Eva_Limit"
 value 		    = 0
 
 

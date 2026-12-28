@@ -1,0 +1,116 @@
+# Dramatic Zoom by Phantom.of.the.Server
+# For Ikemen GO 0.99 and above
+
+# See the readme for installation instructions
+
+
+#===============================================================================
+# Configuration
+#===============================================================================
+
+[Function F_PotS_DramaticZoom_Config()]
+
+mapset{map: "_pots_dramaticzoom_cfg_zoom"; value: 1.1} # Intensity of zoom
+mapset{map: "_pots_dramaticzoom_cfg_slowmo"; value: 5} # Intensity of slow motion
+mapset{map: "_pots_dramaticzoom_cfg_pitch"; value: 0.85} # Sound pitch to use during zoom
+mapset{map: "_pots_dramaticzoom_cfg_music"; value: 1} # Allow stage music during zoom
+
+mapset{map: "_pots_dramaticzoom_cfg_simul"; value: 0} # Allow zoom during simul mode
+
+
+#===============================================================================
+# Negative states
+#===============================================================================
+
+[StateDef -4]
+
+ignorehitpause if !ishelper {
+
+	# Run config
+	if roundstate = 0 && time = 0 {
+		call F_PotS_DramaticZoom_Config();
+	}
+
+    if roundstate = 2{
+        mapSet { map: "SLOW.TIME"; value: 25;}
+        MAPSET { map: "SLOW.VALID"; value: stateno = 770 && ClsnOverlap(clsn2, p2,ID, clsn1) && (time < 10 || map(MOVEDODGED));}
+
+    }
+	if roundstate = 2 && map(SLOW.VALID) && movetype != H
+    {
+		let ok = 1;
+		# Check if another player is already calling this feature
+		for i = 1; 8; 1 {
+			if $i != playerno && playerIDexist(player($i), ID) {
+				if player($i), map(_pots_dramaticzoom) > 0 {
+					let ok = 0;
+					break;
+				}
+			}
+		}
+		if $ok {
+			if map(_pots_dramaticzoom) < 0 {
+				mapset{map: "_pots_dramaticzoom"; value: 1}
+			} else {
+				mapadd{map: "_pots_dramaticzoom"; value: 1}
+			}
+		}
+	} else {
+		if map(_pots_dramaticzoom) > 0 {
+			mapset{map: "_pots_dramaticzoom"; value: -1}
+			pause{time: 0}
+		} else if map(_pots_dramaticzoom) < 0 {
+			if (hitshakeover && p2, hitshakeover && hitpausetime = 0 && p2, hitpausetime = 0) || map(_pots_dramaticzoom) != -1 {
+				mapadd{map: "_pots_dramaticzoom"; value: -1}
+			}
+		}
+	}
+
+	# Reset variable after the zoomout time
+	if map(_pots_dramaticzoom) < -20 {
+		mapset{map: "_pots_dramaticzoom"; value: 0}
+	}
+
+	# Apply effects before the hit or during hitpause
+	if (map(_pots_dramaticzoom) > 0 || map(_pots_dramaticzoom) = -1) && map(SLOW.TIME) > 0{
+		if map(_pots_dramaticzoom) = 1 {
+			bgpalfx{
+				time: 15;
+				add: 128, 128, 128;
+				sinadd: -128, -128, -128, 60;
+			}
+		}
+		# Zoom
+		zoom{
+			scale: map(_pots_dramaticzoom_cfg_zoom);
+			pos: (pos x + p2, pos x) / 2.0,
+				max(stagevar(camera.boundhigh), (pos y + p2, pos y) / 16.0);
+			lag: 0.75;
+			stagebound: 1;
+			camerabound: 1;
+		}
+		# Slow motion
+		if map(_pots_dramaticzoom) > 0 				# No slow motion after the hit to not interfere with combo timing
+		&& pausetime = 0 && p2, pausetime = 0 {
+			pause{time: map(_pots_dramaticzoom_cfg_slowmo)}
+            mapadd{map: "SLOW.TIME"; value: -1}
+		}
+		# Pause BGM
+		if map(_pots_dramaticzoom_cfg_music) = 0 {
+			assertspecial{flag: nomusic}
+		}
+	} else if map(_pots_dramaticzoom) = [-20, -2] {
+		# Reset zoom smoothly
+		zoom{
+			scale: 1.0;
+			pos: ((pos x + p2, pos x) / 2.0) / 20 / (21 + map(_pots_dramaticzoom)),
+				max(stagevar(camera.boundhigh), (pos y + p2, pos y) / 4.0) / 20 / (21 + map(_pots_dramaticzoom));
+			lag: 0.75;
+			stagebound: 1;
+			camerabound: 0;
+		}
+        if map(SLOW.TIME) = 0{
+            mapset { map: "SLOW.VALID"; value: 0;}
+        }
+	}
+}

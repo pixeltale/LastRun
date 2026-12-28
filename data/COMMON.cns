@@ -169,7 +169,6 @@ sysvar(3) = 0
 [State 40, 1]
 type = VarSet
 trigger1 = command != "sh_buffer"
-trigger2 = command = "HOLD_E"
 sysvar(3) = 1
 
 [State 40, 1]
@@ -408,7 +407,7 @@ trigger1 = 1
 [Statedef 52]
 type    = S
 physics = S
-ctrl = 1 - map(LandingRecovery)
+ctrl = 1 - (map(LandingRecovery) && !combocount)
 anim = 47
 velset = vel x, 0
 
@@ -2344,7 +2343,7 @@ ctrl = 1
 [Statedef 770] ;Airdash Forward
 type    = A
 physics = A
-anim = 42
+anim = 770
 sprpriority = 1
 ctrl = 0
 velset = vel x, vel y
@@ -2352,17 +2351,35 @@ velset = vel x, vel y
 [State 5210, 1] ;Flash white
 type = PalFX
 triggerall = prevstateno != [200, 3000)
-trigger1 = time < 16
+triggerall = !map(MoveDodged)
+trigger1 = time < 10
 time = 1
 add = cond(128 - time*8 >= 0, 128 - time*8, 0),cond(128 - time*8 >= 0, 128 - time*8, 0),cond(128 - time*8 >= 0, 128 - time*8, 0)
 [State 0, NotHitBy]
 type = NotHitBy
 triggerall = prevstateno != [200, 3000)
-trigger1 = time < 16
+triggerall = !ClsnOverlap(clsn2, p2,ID, clsn1)
+trigger1 = time < 10
 value = SCA
 time = 2
 ignorehitpause = 1
 persistent = 1
+[State 0, NotHitBy]
+type = NotHitBy
+triggerall = prevstateno != [200, 3000)
+trigger1 = ClsnOverlap(clsn2, p2,ID, clsn1)
+value = SCA
+time = 2
+ignorehitpause = 1
+persistent = 1
+
+[State - Air Option Limiter - Evade]
+type = MapSet
+triggerall  = movetype != H
+trigger1 = ClsnOverlap(clsn2, p2,ID, clsn1)
+map = "MOVEDODGED"
+value = 1
+ignorehitpause = 0
 
 [State 5210, 2] ;Turn if not facing opponent
 type = Turn
@@ -5894,7 +5911,7 @@ trigger1 = (MAP(PURSUITCANCEL_NORMALS)|| MAP(PURSUITCANCEL_SPECIALS))
 type = ChangeState
 value = 900 + 10*statetype = A
 triggerall = command = "D" || (prevstateno = 5120 || stateno = 140 || stateno = 5120) && command = "HOLD_D" || (prevstateno = 905 || prevstateno = 915) && command = "D" 
-trigger1 = ctrl
+trigger1 = ctrl && !map(LandingRecovery)
 ignorehitpause = 1
 
 

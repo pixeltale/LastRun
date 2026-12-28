@@ -1722,13 +1722,12 @@ ground.hittime 		= 12
 air.hittime 			= 99
 down.hittime 			= 24
 ground.velocity 		= -5
-air.velocity 			= -1,-3
+air.velocity 			= -1,-3.5 / map(JuggleScale)
 ;===============================
 guard.ctrltime 		= 8
 guard.velocity 		= -10 + 5*(animelem = 3)
 guard.slidetime		= 10
 ground.slidetime		= 12
-airguard.velocity 		= -2,-2
 ;===============================
 ground.cornerpush.veloff	= -10
 air.cornerpush.veloff 	= -2

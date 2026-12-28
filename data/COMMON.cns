@@ -2277,15 +2277,15 @@ value = 0
 type = VelSet
 triggerall = command != "holdback"
 trigger1 = !time
-x = 16
+x = const(ROLL.SPEED)
 [State 5120, 2]
 type = VelSet
 triggerall = command = "holdback"
 trigger1 = !time
-x = -16
+x = -const(ROLL.SPEED)
 [State 5120, 2]
 type = VelMul
-trigger1 = time = [0, 10]
+trigger1 = time = [0, const(ROLL.LENGTH)]
 x = 1.1
 
 [State 0, ChangeAnim]

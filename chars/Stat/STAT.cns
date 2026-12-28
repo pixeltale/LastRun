@@ -76,6 +76,8 @@ down.friction.threshold = .05         ;If the player's speed drops below this th
 [Constants]
 hop.height = 0.65
 superjump.height = -12.2
+roll.speed = 13
+roll.length = 12
 
 [Quotes]
 victory1 = "Hey, hey! Outta the way, you gloomy-looking bastard!"	;Eden

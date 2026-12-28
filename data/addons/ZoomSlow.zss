@@ -76,15 +76,14 @@ ignorehitpause if !ishelper {
 		if map(_pots_dramaticzoom) = 1 {
 			bgpalfx{
 				time: 15;
-				add: 128, 128, 128;
-				sinadd: -128, -128, -128, 60;
+				add: 30, 30, 30;
+				sinadd: -30, -30, -30, 60;
 			}
 		}
 		# Zoom
 		zoom{
 			scale: map(_pots_dramaticzoom_cfg_zoom);
-			pos: (pos x + p2, pos x) / 2.0,
-				max(stagevar(camera.boundhigh), (pos y + p2, pos y) / 16.0);
+			pos: 0, 0;
 			lag: 0.75;
 			stagebound: 1;
 			camerabound: 1;

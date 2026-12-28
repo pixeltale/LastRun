@@ -1192,7 +1192,7 @@ guard.slidetime 		= 8
 guard.velocity 		= -10
 airguard.velocity 		= -2,-1
 ;===============================
-ground.cornerpush.veloff	= -5
+ground.cornerpush.veloff	= -8
 air.cornerpush.veloff 	= -5
 down.cornerpush.veloff 	= -4
 guard.cornerpush.veloff 	= -4
@@ -1730,7 +1730,7 @@ guard.slidetime		= 10
 ground.slidetime		= 12
 airguard.velocity 		= -2,-2
 ;===============================
-ground.cornerpush.veloff	= -2
+ground.cornerpush.veloff	= -10
 air.cornerpush.veloff 	= -2
 down.cornerpush.veloff 	= -2
 guard.cornerpush.veloff 	= -2

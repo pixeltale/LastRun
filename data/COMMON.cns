@@ -345,6 +345,21 @@ triggerall = !time
 trigger1 = sysvar(3) = 1
 value = 45
 
+[State 50, 2]
+type = ChangeAnim
+triggerall = vel y <= 0
+trigger1 = Time = 0
+trigger1 = sysvar(3) = 0
+value = 41
+[State 0, ChangeAnim]
+type = ChangeAnim
+trigger1 = sysvar(3) = 0
+trigger1 = vel y > 0
+value = 41
+elem = 4
+ignorehitpause = 1
+persistent = 0
+
 
 [State 50, 1]
 type = PosAdd
@@ -356,11 +371,7 @@ type = VarSet
 trigger1 = Time = 0
 sysvar(1) = 0
 
-[State 50, 2]
-type = ChangeAnim
-trigger1 = Time = 0
-trigger1 = sysvar(3) = 0
-value = 41
+
 
 [State 50, 3]
 type = ChangeAnim
@@ -397,7 +408,7 @@ trigger1 = 1
 [Statedef 52]
 type    = S
 physics = S
-ctrl = 1
+ctrl = 1 - map(LandingRecovery)
 anim = 47
 velset = vel x, 0
 
@@ -406,21 +417,10 @@ type = PosSet
 trigger1 = Time = 0
 y = 0
 
-[State 52, 3]
-type = CtrlSet
-trigger1 = Time = 3
-value = 1
-
 [State 52, 4]
 type = VelSet
 trigger1 = 1
 x = vel x * 0.99
-
-[State 52, 5]
-type = ChangeState
-trigger1 = command = "holddown"
-value = 10
-ctrl = 1
 
 [State 52, Turn]
 type = Turn
@@ -428,8 +428,16 @@ trigger1 = p2dist x < 0
 
 [State 52, 5]
 type = ChangeState
-trigger1 = AnimTime = 0
-value = 0
+triggerall = !map(LandingRecovery)
+trigger1 = time = 3
+value = 0 + 11 * command = "holddown"
+ctrl = 1
+
+[State 52, 5]
+type = ChangeState
+triggerall = map(LandingRecovery)
+trigger1 = time = 5
+value = 0 + 11 * command = "holddown"
 ctrl = 1
 
 ;---------------------------------------------------------------------------
@@ -2248,7 +2256,7 @@ trigger1 = Time = 0
 value = 0
 
 ;---------------------------------------------------------------------------
-;Charge Pursuit
+;Evade
 [Statedef 750]
 type    		= S
 movetype		= A
@@ -2287,20 +2295,42 @@ triggerall = anim != 760
 trigger1 = vel x < 0
 value = 760
 
-[State 0, PalFXWiz]
+[State 5210, 1] ;Flash white
 type = PalFX
-trigger1 = time = [0, 10]
+triggerall = prevstateno != [200, 3000)
+trigger1 = time <= 10
 time = 1
-add = 10,10,100
-mul = 256,256,256
-sinadd = 20,0,20,30
-invertall = 0
-color = 0
+add = cond(128 - time*8 >= 0, 128 - time*8, 0),cond(128 - time*8 >= 0, 128 - time*8, 0),cond(128 - time*8 >= 0, 128 - time*8, 0)
+[State 0, Custom Afterimage]
+type = Explod
+triggerall = time < 15
+trigger1 = time%2=0
+anim = anim
+animelem = animelemno(0)
+animfreeze = 1
+ID = 1000
+postype = none
+pos = pos x+camerapos x,pos y
+facing = facing
+vfacing = 1
+bindtime = 1
+supermovetime = 0
+pausemovetime = 0
+sprpriority = -10
+ontop = 0
+shadow = 0,0,0
+ownpal = 1
+trans = add
+removetime = 20
+palfx.time = 20
+palfx.sinmul = -255,-255,-255,60
+removeongethit = 0
+ignorehitpause = 1
 
 [State 5120, 3]
 type = HitBy
 trigger1 = time = [0,10]
-value = ,AT
+value = SCA,AT
 time = 1
 
 [State 0, ChangeState]
@@ -2319,8 +2349,41 @@ sprpriority = 1
 ctrl = 0
 velset = vel x, vel y
 
+[State 5210, 1] ;Flash white
+type = PalFX
+triggerall = prevstateno != [200, 3000)
+trigger1 = time < 16
+time = 1
+add = cond(128 - time*8 >= 0, 128 - time*8, 0),cond(128 - time*8 >= 0, 128 - time*8, 0),cond(128 - time*8 >= 0, 128 - time*8, 0)
+[State 0, NotHitBy]
+type = NotHitBy
+triggerall = prevstateno != [200, 3000)
+trigger1 = time < 16
+value = SCA
+time = 2
+ignorehitpause = 1
+persistent = 1
+
+[State 5210, 2] ;Turn if not facing opponent
+type = Turn
+trigger1 = p2dist X < 0
+
+[State 40, 1]
+type = VarSet
+trigger1 = Time = 0
+sysvar(1) = 0
+[State 40, 2]
+type = VarSet
+trigger1 = command = "holdfwd"
+sysvar(1) = 1
+[State 40, 3]
+type = VarSet
+trigger1 = command = "holdback"
+sysvar(1) = -1
+
 [State 0, Custom Afterimage]
 type = Explod
+triggerall = time < 15
 trigger1 = time%2=0
 anim = anim
 animelem = animelemno(0)
@@ -2347,13 +2410,30 @@ ignorehitpause = 1
 [State 0, VelMul]
 type = VelMul
 trigger1 = time = [0, 2]
-x = 0.5
-y = 0.5
+x = 0.8
+y = 0.8
 
+[State 0, VelMul]
+type = VelMul
+trigger1 = vel y > 0
+y = 0.95
 [State 100, 1]
 type = VelSet
+trigger1 = sysvar(1) = -1
 trigger1 = time = 3
-x = 5
+x = -4
+Y = -7
+[State 100, 1]
+type = VelSet
+trigger1 = sysvar(1) = 0
+trigger1 = time = 3
+x = vel x * 0.6
+Y = -7.5
+[State 100, 1]
+type = VelSet
+trigger1 = sysvar(1) = 1
+trigger1 = time = 3
+x = 5 + p2dist x * 0.006
 Y = -6
 
 [State - Air Option Limiter - Evade]
@@ -2368,18 +2448,24 @@ triggerall = !map(Termina.active)
 triggerall = !time
 trigger1 = prevstateno = [200, 4000] || prevstateno = [1000, 4000)
 map = "Pursuit"
-value = -333 - 333 * (enemy, stateno = [150, 153])
+value = -333
 [State 0, MapSet] 
 type = MapAdd
 triggerall = map(Termina.active)
 triggerall = !time
 trigger1 = prevstateno = [200, 4000] || prevstateno = [1000, 4000)
 map = "Termina.Time"
-value = -100 - 100 * (enemy, stateno = [150, 153])
+value = -100
 
 [State 0, CtrlSet]
 type = CtrlSet
 trigger1 = time = 5
+value = 1
+
+[State 0, MapSet] 
+type = MapSet
+trigger1 = !time && !combocount
+map = "LandingRecovery"
 value = 1
 
 [State 0, ChangeState]
@@ -5790,7 +5876,7 @@ type = ChangeState
 value = 770
 triggerall = command = "E"
 triggerall = statetype = A && map(AIR_EVA_LIMIT) = 0
-triggerall = pos y <= -50 && sysvar(3) = 0
+triggerall = pos y <= -60 && sysvar(3) = 0
 trigger1 = ctrl
 trigger2 = (MoveContact = [1, 5] && stateno < 3000) && (map(Pursuit) >= 333 || map(TERMINA.ACTIVE)) && !map(NOPCANCEL)
 
@@ -7251,6 +7337,13 @@ trigger1 		= Statetype = S
 map 			= "Air_Eva_Limit"
 value 		    = 0
 
+
+[State 0, Landing Recovery] 
+type            = MapSet
+triggerall      = statetype != A
+trigger1        = ctrl = 1
+map             = "LandingRecovery"
+value           = 0
 
 ;===============================================================================
 ; ------- Hop Variable Reset --------

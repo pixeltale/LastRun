@@ -2482,13 +2482,11 @@ ignorehitpause = 1
 
 [State 0, VelMul]
 type = VelMul
-triggerall = 1020
 trigger1 = animelemno(0) = [1, 2] && statetype = A
 x = 0.9
 y = 0.8
 [State 0, StateTypeSet]
 type = StateTypeSet
-triggerall = 1020
 trigger1 = animelem = 3 || !time && pos y < 0
 statetype = A       ;S,A,C,L
 movetype = A        ;I,A,H
@@ -2510,19 +2508,19 @@ y = 0.6
 [State 0, ChangeAnim]	;Landing Recovery Animation and Physics
 type = ChangeAnim
 trigger1 = anim = 2020 && pos y >= 0 && statetype = A
-value = 1021
+value = 1022
 [State 0, PosSet]
 type = PosSet
 trigger1 = pos y > 0
 y = 0
 [State 0, VelMul]
 type = VelMul
-trigger1 = anim = 1021
+trigger1 = anim = 1022
 x = 0.85
 y = 0
 [State 0, Turn] ;Flip in landing animation
 type = Turn
-triggerall = anim = 1021
+triggerall = anim = 1022
 trigger1 = p2dist x < 0
 
 [State 1020, 1]
@@ -2627,7 +2625,7 @@ ignorehitpause = 1
 
 [State 200, 3]
 type = ChangeState
-trigger1 = anim = 1021 && AnimTime = 0
+trigger1 = anim = 1022 && AnimTime = 0
 value = 0
 ctrl = 1
 
@@ -2767,7 +2765,7 @@ value = 0
 ctrl = 1
 
 ;----------------------
-;623C
+;623C (UNUSED)
 [Statedef 2030]
 type    		= S
 movetype		= A

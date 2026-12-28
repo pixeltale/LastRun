@@ -22,12 +22,14 @@ if player(2), ctrl = 0 {
 
 [Function ResetCamera()]
 Camera{view: fighting;}
+mapSet {map: "TRAINING.RESET"; value: 0; redirectid: player(1), id;}
 
 [Function TrainingReposition()] 
 
 
 mapSet {map: "CamResetTimer"; value: 5; redirectid: player(2), id;}
 mapSet {map: "TERMINA.TIME"; value: 0; redirectid: player(1), id;}
+mapSet {map: "TRAINING.RESET"; value: 1; redirectid: player(1), id;}
 
 if command != "HOLD_R_TRAINING" && command != "HOLD_L_TRAINING"{
 	Zoom{

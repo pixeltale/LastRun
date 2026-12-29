@@ -7,7 +7,7 @@ b = b
 c = c
 s = s
 
-[Statedef -1]
+[Statedef +1]
 
 ;===========================================================================
 [State -1, Combo condition Reset]

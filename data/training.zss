@@ -135,7 +135,7 @@ if command = "HOLD_L_TRAINING"{
 [Statedef +1]
 
 # Buffer Option - After Guard
-ignorehitpause if map(_iksys_trainingPunish) = 1 && (stateno = [120, 155] || prevstateno = [120, 155] || stateno = 140) && ctrl = 1{
+if map(_iksys_trainingPunish) = 1 && (prevstateno = [120, 155]) && ctrl{
 	if map(_iksys_trainingButtonJam) = 1 {
 		assertInput{flag: a}
 	} else if map(_iksys_trainingButtonJam) = 2 {
@@ -163,34 +163,8 @@ ignorehitpause if map(_iksys_trainingPunish) = 1 && (stateno = [120, 155] || pre
 	}
 } 
 
-#===============================================================================
-# Global states (not halted by Pause/SuperPause, no helper limitations)
-#===============================================================================
-[StateDef -4]
-
-ignorehitpause if command = "w" && gamemode = "Training"{
-	call TrainingReposition();
-}
-
-if player(2), map(CamResetTimer) > 0{
-	mapAdd {map: "CamResetTimer"; value: -1}
-}
-
-if player(2), map(CamResetTimer) = 0 {
-	call ResetCamera();
-}
-
-# Skip round and fight calls
-	if roundState < 2 && gamemode = "Training" {
-		assertSpecial{flag: skipRoundDisplay; flag2: skipFightDisplay}
-	}
-
-if teamside = 2	{
-	assertSpecial{flag: noailevel}
-}
-
 # Buffer Option - After Recovery
-if map(_iksys_trainingPunish) = 2 && (prevstateno = 5201 || stateno = 5210 && ctrl){
+if map(_iksys_trainingPunish) = 2 && (prevstateno = 5201 || stateno = 5210){
 	if map(_iksys_trainingButtonJam) = 1 {
 		assertInput{flag: a}
 	} else if map(_iksys_trainingButtonJam) = 2 {
@@ -219,7 +193,7 @@ if map(_iksys_trainingPunish) = 2 && (prevstateno = 5201 || stateno = 5210 && ct
 } 
 
 # Buffer Option - After Wakeup
-if map(_iksys_trainingPunish) = 3 && prevstateno = 5120 && ctrl = 1{
+if map(_iksys_trainingPunish) = 3 && prevstateno = 5120{
 	if map(_iksys_trainingButtonJam) = 1 {
 		assertInput{flag: a}
 		
@@ -285,6 +259,34 @@ if map(_iksys_trainingPunish) = 4 && ((prevstateno = [120, 155] && ctrl = 1)
 		changeState{value: const(Super3); ctrl: 0}
 	}
 } 
+
+#===============================================================================
+# Global states (not halted by Pause/SuperPause, no helper limitations)
+#===============================================================================
+[StateDef -4]
+
+ignorehitpause if command = "w" && gamemode = "Training"{
+	call TrainingReposition();
+}
+
+if player(2), map(CamResetTimer) > 0{
+	mapAdd {map: "CamResetTimer"; value: -1}
+}
+
+if player(2), map(CamResetTimer) = 0 {
+	call ResetCamera();
+}
+
+# Skip round and fight calls
+	if roundState < 2 && gamemode = "Training" {
+		assertSpecial{flag: skipRoundDisplay; flag2: skipFightDisplay}
+	}
+
+if teamside = 2	{
+	assertSpecial{flag: noailevel}
+}
+
+
 
 if gameMode != "training" || isHelper || teamSide != 2 {
 	# Do nothing, not training more or statedef executed by helper or not P2

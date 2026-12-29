@@ -13,7 +13,7 @@ command = ~D, B, c
 steptime = 7
 buffer.time = 0
 
-[Statedef -1]
+[Statedef +1]
 
 ;===========================================================================
 [State -1, Combo condition Reset]

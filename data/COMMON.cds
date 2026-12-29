@@ -332,6 +332,15 @@ name = "holdup" ;Required (do not remove)
 command = /$U
 buffer.time = 0
 
+
+[Command]
+name = "HOLD_LEFT" ; Raw hold forward (REQUIRED for command buffering)
+command = /L
+time = 1
+[Command]
+name = "HOLD_RIGHT" ; Raw hold forward (REQUIRED for command buffering)
+command = /R
+time = 1
 [Command]
 name = "holdfwd_r" ; Raw hold forward (REQUIRED for command buffering)
 command = /F

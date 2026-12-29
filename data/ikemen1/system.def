@@ -2180,11 +2180,11 @@ movelist.arrow.down.scale = 1.0, 1.0
 	menu.valuename.buttonjam_a = A
 	menu.valuename.buttonjam_b = B
 	menu.valuename.buttonjam_c = C
-	menu.valuename.buttonjam_x = X
+	menu.valuename.buttonjam_d = D
+	menu.valuename.buttonjam_x = E
 	menu.valuename.buttonjam_y = Y
 	menu.valuename.buttonjam_z = Z
 	menu.valuename.buttonjam_s = Start
-	menu.valuename.buttonjam_d = D
 	menu.valuename.buttonjam_w = W
 
 	menu.valuename.guardmode_none = None

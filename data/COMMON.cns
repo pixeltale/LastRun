@@ -2275,14 +2275,14 @@ value = 0
 
 [State 5120, 2]
 type = VelSet
-triggerall = command != "holdback"
+triggerall = command != "HOLD_LEFT"
 trigger1 = !time
-x = const(ROLL.SPEED)
+x = const(ROLL.SPEED) * facing
 [State 5120, 2]
 type = VelSet
-triggerall = command = "holdback"
+triggerall = command = "HOLD_LEFT"
 trigger1 = !time
-x = -const(ROLL.SPEED)
+x = -const(ROLL.SPEED) * facing
 [State 5120, 2]
 type = VelMul
 trigger1 = time = [0, const(ROLL.LENGTH)]
@@ -5867,7 +5867,24 @@ type = DestroySelf
 trigger1 = time = 1
 
 
-[Statedef -1] ;Common CMD actions. Mostly utilized for system mechanics and universal actions.
+[Statedef -1]
+;Air Raid
+[State -1, Super Jump Cancel]
+type = ChangeState
+value = 55
+triggerall = statetype != A
+triggerall = command = "holdup" || command = "up"
+trigger1 = Map(JC) && movehitvar(overridden) = 0
+
+;Air Raid
+[State -1, Jump Cancel]
+type = ChangeState
+value = 40
+triggerall = statetype != A
+triggerall = command = "holdup" || command = "up"
+trigger1 = stateno = 100
+
+[Statedef +1] ;Common CMD actions. Mostly utilized for system mechanics and universal actions.
 
 ;===========================================================================
 ;UNIVERSAL ACTIONS ----------------------------------------------------------
@@ -5922,21 +5939,7 @@ trigger1 = command = "Throw"
 trigger1 = statetype != A
 trigger1 = ctrl || (stateno = [200,230] && time < 3) && prevstateno != [200, 430]
 
-;Air Raid
-[State -1, Super Jump Cancel]
-type = ChangeState
-value = 55
-triggerall = statetype != A
-triggerall = command = "holdup" || command = "up"
-trigger1 = Map(JC) && movehitvar(overridden) = 0
 
-;Air Raid
-[State -1, Jump Cancel]
-type = ChangeState
-value = 40
-triggerall = statetype != A
-triggerall = command = "holdup" || command = "up"
-trigger1 = stateno = 100
 
 
 ;===========================================================================
@@ -5967,7 +5970,7 @@ trigger1 = stateno = [150,153]
 
 ;==============================================================================
 ;------------------------------------------------------------------------------
-[Statedef +1]
+;[Statedef +1]
 
 [State 0, NotHitBy] ;Lose All Invul
 type = HitBy

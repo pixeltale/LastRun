@@ -150,6 +150,7 @@ value = 191
 type = AssertSpecial
 trigger1 = 1
 flag = Intro
+flag2 = NoWalk
 
 [State 191, 3] ;Change to stand state when done
 type = ChangeState
@@ -223,8 +224,8 @@ ignorehitpause = 1
 [State 0, DisplayToClipboard]
 type = DisplayToClipboard
 trigger1 = 1
-text = "camerapos x = %.0f pos x = %.0f camtimer = %.0f"
-params = camerapos x, pos x, map(CamResetTimer)
+text = "camerapos x = %i"
+params = roundstate,
 ignorehitpause = 1
 persistent = 1
 

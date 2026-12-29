@@ -150,6 +150,7 @@ value = 191
 type = AssertSpecial
 trigger1 = 1
 flag = Intro
+flag2 = NoWalk
 
 [State 191, 3] ;Change to stand state when done
 type = ChangeState

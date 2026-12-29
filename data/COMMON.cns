@@ -2273,12 +2273,17 @@ type = PlayerPush
 trigger1 = 1
 value = 0
 
-[State 5120, 2]
+[State 5120, 2] ;Default Direction - Roll Forward
 type = VelSet
-triggerall = command != "HOLD_LEFT"
+triggerall = command != "HOLD_RIGHT" && command != "HOLD_LEFT"
+trigger1 = !time
+x = const(ROLL.SPEED)
+[State 5120, 2] ;Hold Right - Roll Right
+type = VelSet
+triggerall = command = "HOLD_RIGHT"
 trigger1 = !time
 x = const(ROLL.SPEED) * facing
-[State 5120, 2]
+[State 5120, 2] ;Hold Left - Roll Left
 type = VelSet
 triggerall = command = "HOLD_LEFT"
 trigger1 = !time
@@ -5868,21 +5873,7 @@ trigger1 = time = 1
 
 
 [Statedef -1]
-;Air Raid
-[State -1, Super Jump Cancel]
-type = ChangeState
-value = 55
-triggerall = statetype != A
-triggerall = command = "holdup" || command = "up"
-trigger1 = Map(JC) && movehitvar(overridden) = 0
 
-;Air Raid
-[State -1, Jump Cancel]
-type = ChangeState
-value = 40
-triggerall = statetype != A
-triggerall = command = "holdup" || command = "up"
-trigger1 = stateno = 100
 
 [Statedef +1] ;Common CMD actions. Mostly utilized for system mechanics and universal actions.
 
@@ -5917,11 +5908,26 @@ trigger2 = (MoveContact = [1, 5] && stateno < 3000) && (map(Pursuit) >= 333 || m
 [State -1, Pursuit Dash Cancel]
 type = ChangeState
 value = 100
-triggerall = (command = "FF" || command = "66_LENIENT") && (map(Pursuit) >= 333 || map(TERMINA.ACTIVE))
+triggerall = command = "FF" && (map(Pursuit) >= 333 || map(TERMINA.ACTIVE))
 triggerall = statetype != A && !map(NOPCANCEL)
 triggerall = movecontact = [1, 10] && !map(DC.OVERRIDE)
 trigger1 = (MAP(PURSUITCANCEL_NORMALS)|| MAP(PURSUITCANCEL_SPECIALS))
 
+;Air Raid
+[State -1, Super Jump Cancel]
+type = ChangeState
+value = 55
+triggerall = statetype != A
+triggerall = command = "holdup" || command = "up"
+trigger1 = Map(JC) && movecontact && movehitvar(overridden) = 0
+
+;Air Raid
+[State -1, Jump Cancel]
+type = ChangeState
+value = 40
+triggerall = statetype != A
+triggerall = command = "holdup" || command = "up"
+trigger1 = stateno = 100
 
 ;PARRY
 [State -1, PARRY]
@@ -5998,22 +6004,20 @@ value 		    = -1
 ignorehitpause 	= 1
 persistent 		= 1
 
+
+
+
+[Statedef -2]
 ;===============================================================================
 ; ------- Jump Cancel --------
 ;===============================================================================
 [State 0, Jump Cancel Reset]
 type 		= MapSet
-trigger1 		= time = 0
+trigger1 		= time = 1
 map 			= "JC"
 value 		    = 0
 ignorehitpause 	= 0
 
-
-[Statedef -2]
-[State 52, 3]
-type = CtrlSet
-trigger1 = roundstate = [0, 1]
-value = 0
 
 [State -2, Dynamic Shadows]
 type = palfx
@@ -7432,7 +7436,20 @@ trigger1 = MatchOver
 value = MAP(quoteNum)
 
 [statedef -4]
-
+;===============================================================================
+; ------- Intro Fixes --------
+;===============================================================================
+[State 52, 3]
+type = CtrlSet
+trigger1 = roundstate = [0, 1]
+value = 0
+[State 191, 2] ;Assert this until you want "round 1, fight" to begin
+type = AssertSpecial
+trigger1 = roundstate = [0, 1]
+flag = Intro
+flag2 = NoWalk
+flag3 = nojump
+flag4 = nocrouch
 
 ;===============================================================================
 ; ------- Retribution --------

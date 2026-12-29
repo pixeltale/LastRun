@@ -485,8 +485,8 @@ time = 1
 name = "66"
 command = F, F
 time = 10
-buffer.time = 1
-[Command];Lenient Dash input, for cancels and such
+buffer.time = 2
+[Command];Lenient Dash input, for some cancels and such
 name = "66_LENIENT"
 command = F, F
 time = 10

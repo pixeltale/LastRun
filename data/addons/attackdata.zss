@@ -131,13 +131,13 @@ if numenemy {
 	# Control is removed instantly
 	# Control is given back instantly if coming out of a hurt state. This accounts for the player being able to block immediately
 	if player($player), ctrl = 0
-	|| (player($player), time <= 1 && player($player), prevstateno = [120, 155])
-	|| (player($player), time <= 1 && player($player), movetype != H && player($player), prevmovetype = H) {
+	|| (player($player), time <= 0 && player($player), prevstateno = [120, 155])
+	|| (player($player), time <= 0 && player($player), movetype != H && player($player), prevmovetype = H) {
 		mapSet{map: "_pots_attackdata_playerctrl"; value: player($player), ctrl}
 	}
 	if root, ctrl = 0
-	|| (root, time <= 1 && root, prevstateno = [120, 155])
-	|| (root, time <= 1 && root, movetype != H && root, prevmovetype = H) {
+	|| (root, time <= 0 && root, prevstateno = [120, 155])
+	|| (root, time <= 0 && root, movetype != H && root, prevmovetype = H) {
 		mapSet{map: "_pots_attackdata_dummyctrl"; value: root, ctrl}
 	}
 

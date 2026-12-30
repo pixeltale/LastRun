@@ -480,6 +480,37 @@ name = "ABC"
 command = a+b+c
 time = 1
 
+;-| TERMINA |-----------------------------------------------
+[Command]
+name = "TERMINA"
+command = a+b+c
+time = 3
+buffer.time = 2
+[Command]
+name = "TERMINA"
+command = y
+time = 3
+buffer.time = 2
+
+;-| DEADZNE |-----------------------------------------------
+[Command]
+name = "DEADZONE"
+command = b+c
+time = 3
+buffer.time = 2
+
+;-| Throws |-----------------------------------------------
+[Command]
+name = "Throw"
+command = a+b
+time = 3
+buffer.time = 5
+
+[Command]
+name = "throwtech"
+command = a+b
+time = 1
+
 ;====== DOUBLE TAP =========
 [Command]
 name = "66"
@@ -1098,36 +1129,7 @@ command = $U
 time = 1
 buffer.time = 5
 
-;-| TERMINA |-----------------------------------------------
-[Command]
-name = "TERMINA"
-command = a+b+c
-time = 3
-buffer.time = 2
-[Command]
-name = "TERMINA"
-command = y
-time = 3
-buffer.time = 2
 
-;-| DEADZNE |-----------------------------------------------
-[Command]
-name = "DEADZONE"
-command = b+c
-time = 3
-buffer.time = 2
-
-;-| Throws |-----------------------------------------------
-[Command]
-name = "Throw"
-command = a+b
-time = 3
-buffer.time = 5
-
-[Command]
-name = "throwtech"
-command = a+b
-time = 1
 
 
 ;==| Buffers |===============================

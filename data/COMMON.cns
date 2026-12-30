@@ -840,7 +840,6 @@ trigger1 = time = 0
 attr = S, NT
 animtype  = hard
 damage = 180, 0
-redlife = 0
 guardflag = MA
 pausetime = 8,8
 sparkno = 2
@@ -915,7 +914,6 @@ trigger1 = time = 0
 attr = S, NT
 animtype  = hard
 damage = 180, 0
-redlife = 0
 guardflag = MA
 pausetime = 8,8
 sparkno = 2
@@ -5878,7 +5876,7 @@ type = ChangeState
 value = 750
 triggerall = command = "E"
 triggerall = statetype != A
-trigger1 = ctrl
+trigger1 = ctrl || stateno = 120
 
 ;Assault / Air Evade
 [State -1, Air Evade]
@@ -5920,6 +5918,7 @@ type = ChangeState
 value = 900 + 10*statetype = A
 triggerall = command = "D" || (prevstateno = 5120 || stateno = 140 || stateno = 5120) && command = "HOLD_D" || (prevstateno = 905 || prevstateno = 915) && command = "D" 
 trigger1 = ctrl && !map(LandingRecovery)
+trigger2 = stateno = 120
 ignorehitpause = 1
 
 

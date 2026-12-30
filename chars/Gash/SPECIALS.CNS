@@ -2509,7 +2509,7 @@ y = 0.6
 [State 0, ChangeAnim]	;Landing Recovery Animation and Physics
 type = ChangeAnim
 trigger1 = anim = 2020 && pos y >= 0 && statetype = A
-value = 1021
+value = 1022
 [State 0, PosSet]
 type = PosSet
 trigger1 = pos y > 0
@@ -2627,7 +2627,7 @@ ignorehitpause = 1
 
 [State 200, 3]
 type = ChangeState
-trigger1 = anim = 10221 && AnimTime = 0
+trigger1 = anim = 1022 && AnimTime = 0
 value = 0
 ctrl = 1
 

@@ -3,7 +3,7 @@
 ; take a look if would like to learn more about the cns.
 
 [Data]
-life = 1500
+life = 1750
 attack = 100
 defence = 100
 fall.defence_up = 0

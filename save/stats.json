@@ -1,15 +1,15 @@
 {
-  "playtime": 4655.5,
+  "playtime": 7878.13,
   "modes": {
     "training": {
       "playtime": 0,
       "clear": 0
     },
     "freebattle": {
-      "playtime": 89.88,
-      "clear": 7,
+      "playtime": 138.1,
+      "clear": 8,
       "clearcount": {
-        "eden": 7
+        "eden": 8
       }
     },
     "trials": {
@@ -17,12 +17,12 @@
       "clear": 0
     },
     "netplayversus": {
-      "playtime": 4565.62,
-      "clear": 76,
+      "playtime": 7740.03,
+      "clear": 92,
       "clearcount": {
-        "stat": 15,
-        "eden": 46,
-        "gash": 15
+        "stat": 20,
+        "eden": 54,
+        "gash": 18
       }
     }
   }

@@ -119,7 +119,7 @@ triggerall = map(Super_Type) = 1
 triggerall = power >= 1000 || map(TERMINA.ACTIVE) > 0 && (var(2) || map(Termina.Time) > 1)
 triggerall = command = "236236A" || command = "236236B" || command = "236236C"
 triggerall = statetype != A
-trigger1 = var(2) || stateno = [3000,3010]
+trigger1 = var(2) || stateno = [3000,3010] && movecontact
 
 ;236236BC - Piercing Black Truth
 [State -1, LASTRIDE B TYPE - DEATH IN THE COMFORT OF A LIE]
@@ -129,7 +129,7 @@ triggerall = map(Super_Type) = 2
 triggerall = power >= 1000 || map(TERMINA.ACTIVE) > 0 && (var(2) || map(Termina.Time) > 1)
 triggerall = command = "236236A" || command = "236236B" || command = "236236C"
 triggerall = statetype != A
-trigger1 = var(2) || stateno = [3000,3010]
+trigger1 = var(2) || stateno = [3000,3010] && movecontact
 
 ;===========================================================================
 ;ALTERNATIVE SPECIALS

@@ -769,7 +769,7 @@ envshake.phase 		= 0.5
 
 [State 0, ChangeState]	;Followup Attack
 type 	= ChangeState
-trigger1 	= (command = "A" || command = "B" || command = "C") && movecontact = [1,5]
+trigger1 	= (command = "A" || command = "B" || command = "C") && movecontact = [1,5] && command = "holddown"
 value	= 1025
 ignorehitpause = 1
 
@@ -1069,6 +1069,7 @@ persistent = 1
 
 [State 0, ChangeState]	;Followup Attack
 type 	= ChangeState
+triggerall = command = "holddown"
 trigger1 	= (command = "A" || command = "B" || command = "C") && anim = [1020,1021] && (animelemno(0) > 5 || movecontact = [1,10])
 value	= 1025
 ignorehitpause = 1
@@ -2508,7 +2509,7 @@ y = 0.6
 [State 0, ChangeAnim]	;Landing Recovery Animation and Physics
 type = ChangeAnim
 trigger1 = anim = 2020 && pos y >= 0 && statetype = A
-value = 1022
+value = 1021
 [State 0, PosSet]
 type = PosSet
 trigger1 = pos y > 0
@@ -2618,6 +2619,7 @@ persistent = 1
 
 [State 0, ChangeState]	;Followup Attack
 type 	= ChangeState
+triggerall = command = "holddown"
 trigger1 	= (command = "A" || command = "B" || command = "C") && anim = 2020 && (animelemno(0) > 5 || movecontact = [1,10])
 value	= 2025
 ignorehitpause = 1
@@ -2625,7 +2627,7 @@ ignorehitpause = 1
 
 [State 200, 3]
 type = ChangeState
-trigger1 = anim = 1022 && AnimTime = 0
+trigger1 = anim = 10221 && AnimTime = 0
 value = 0
 ctrl = 1
 

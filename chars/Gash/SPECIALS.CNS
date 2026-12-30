@@ -2230,6 +2230,7 @@ air.animtype 	= back
 guardflag 	= M
 hitflag 		= MAFD
 pausetime 		= 8, 8
+guard.pausetime	= 2, 2
 sparkno 			= 1
 sparkxy 			= 0, -10
 hitsound 			= 5, 1

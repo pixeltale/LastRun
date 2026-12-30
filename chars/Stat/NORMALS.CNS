@@ -764,13 +764,14 @@ value = 0, 0
 [State 430, 2]
 type 	= HitDef 
 p2facing 	= 1
-trigger1 	=  animelem = 4 || animelem = 5 || animelem = 6
+trigger1 	=  animelem = 4
 attr 		= C, NA
 damage 		= 20 * map(P4), 0
 animtype  	= Hard
 hitflag 		= MAFD
 guardflag 	= M
-pausetime 	= 4,6 + 4 * (movecountered > 0)
+pausetime 	= 6,8 + 4 * (movecountered > 0)
+guard.pausetime= 6,6
 sparkno 		= 2
 sparkxy 		= -10,-40 - (random%5 * 8)
 hitsound   	= 5,2
@@ -781,6 +782,39 @@ ground.slidetime 	= 15
 ground.hittime  	= 15
 air.hittime  		= 31
 down.hittime 		= 31
+ground.velocity 	= -6
+guard.velocity		= -8
+fall 			= 0
+air.fall			= 1
+air.velocity 		= -1,-1.5 / map(JuggleScale)
+fall.yvelocity 		= 0
+down.velocity 		= -2,-7
+down.hittime 		= 999
+guard.ctrltime 		= 15
+guard.cornerpush.veloff 	= -8
+;===============================
+getpower 			= 25 * map(P4)
+[State 430, 2]
+type 	= HitDef 
+p2facing 	= 1
+trigger1 	=  animelem = 5 || animelem = 6
+attr 		= C, NA
+damage 		= 20 * map(P4), 0
+animtype  	= Hard
+hitflag 		= MAF
+guardflag 	= M
+pausetime 	= 4,6 + 4 * (movecountered > 0)
+guard.pausetime= 6,6
+sparkno 		= 2
+sparkxy 		= -10,-40 - (random%5 * 8)
+hitsound   	= 5,2
+guardsound 			= 6,0
+air.type		= LOW
+ground.type 	= LOW
+ground.slidetime 	= 12
+ground.hittime  	= 12
+air.hittime  		= 31
+down.hittime 		= 31
 ground.velocity 	= -8
 guard.velocity		= -4
 fall 			= 0
@@ -789,10 +823,10 @@ air.velocity 		= -1,-1.5 / map(JuggleScale)
 fall.yvelocity 		= 0
 down.velocity 		= -2,-7
 down.hittime 		= 999
-guard.ctrltime 		= 14
+guard.ctrltime 		= 10
 guard.cornerpush.veloff 	= -6
 ;===============================
-getpower 			= 75 * map(P4)
+getpower 			= 25 * map(P4)
 
 
 

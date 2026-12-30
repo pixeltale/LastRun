@@ -296,7 +296,7 @@ type = ChangeState
 value = 1015
 triggerall = command = "[4]86A"
 triggerall = statetype = A
-triggerall = pos y < -80 || vel y > 0
+triggerall = pos y < -50 || vel y > 0
 trigger1 = var(1)
 ;[4]86B
 [State -1, Starlight Slaughter Lamb B]
@@ -304,15 +304,15 @@ type = ChangeState
 value = 1016
 triggerall = command = "[4]86B"
 triggerall = statetype = A
-triggerall = pos y < -80 || vel y > 0
+triggerall = pos y < -50 || vel y > 0
 trigger1 = var(1)
 ;[4]86B
 [State -1, Starlight Slaughter Lamb C]
 type = ChangeState
 value = 2015
 triggerall = command = "[4]86C"
-triggerall = statetype = A
-triggerall = pos y < -80 || vel y > 0
+triggerall = statetype = A && power >= 500
+triggerall = pos y < -50 || vel y > 0
 trigger1 = var(1)
 
 

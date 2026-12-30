@@ -46,6 +46,7 @@ type    = C
 physics = C
 anim = 10
 ctrl = 1
+facep2 = 1
 
 [State 10, 2] ;Stop moving if low velocity
 type = VelSet
@@ -1561,7 +1562,8 @@ flag2 = noautoturn
 
 [State 100, 4]
 type = ChangeState
-trigger1 = command != "holdfwd"
+trigger1 = command != "HOLD_LEFT" && facing = -1
+trigger2 = command != "HOLD_RIGHT" && facing = 1
 value = 101
 ctrl = 0
 
@@ -2343,6 +2345,15 @@ sprpriority = 1
 ctrl = 0
 velset = vel x, vel y
 
+
+[State - Evade - Dodge Check]
+type = MapSet
+triggerall  = movetype != H
+trigger1 = ClsnOverlap(clsn2, p2,ID, clsn1)
+map = "MOVEDODGED"
+value = 1
+ignorehitpause = 0
+
 [State 5210, 1] ;Flash white
 type = PalFX
 triggerall = prevstateno != [200, 3000)
@@ -2362,19 +2373,11 @@ persistent = 1
 [State 0, NotHitBy]
 type = NotHitBy
 triggerall = prevstateno != [200, 3000)
-trigger1 = ClsnOverlap(clsn2, p2,ID, clsn1)
+trigger1 = map(MOVEDODGED)
 value = SCA
-time = 2
+time = 5
 ignorehitpause = 1
 persistent = 1
-
-[State - Air Option Limiter - Evade]
-type = MapSet
-triggerall  = movetype != H
-trigger1 = ClsnOverlap(clsn2, p2,ID, clsn1)
-map = "MOVEDODGED"
-value = 1
-ignorehitpause = 0
 
 [State 5210, 2] ;Turn if not facing opponent
 type = Turn

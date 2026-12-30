@@ -782,15 +782,19 @@ command = /25$B, $F, d
 [Command]
 name = "[4]86A"
 command = /25$B, $U, $F, a
+steptime = 8
 [Command]
 name = "[4]86B"
 command = /25$B, $U, $F, b
+steptime = 8
 [Command]
 name = "[4]86C"
 command = /25$B, $U, $F, c
+steptime = 8
 [Command]
 name = "[4]86D"
 command = /25$B, $U, $F, d
+steptime = 8
 [Command]
 name = "6246"
 command = ~$F, $D, $B, $F

@@ -549,13 +549,13 @@ sparkno 			= 0
 sparkxy 			= -30, -45
 hitsound 			= 5, 1
 guardsound 		= 6, 0
-ground.slidetime 	= 10
-ground.hittime  	= 14
+ground.slidetime 	= 8
+ground.hittime  	= 8
 air.hittime  		= 99
 down.hittime 		= 15
 ground.velocity 	= -7
-guard.ctrltime 	= 5
-guard.slidetime	= 5
+guard.ctrltime 	= 6
+guard.slidetime	= 6
 air.velocity 		= -6, -2 / map(JuggleScale)
 envshake.time 		= 0
 fall				= 0
@@ -634,6 +634,13 @@ ignorehitpause = 1
 persistent = 1
 ;----------------------------------------------------+
 
+[State 0, Jump Cancel]
+type 		= MapSet
+trigger1 		= !time
+map 			= "landingrecovery"
+value 		= 1
+ignorehitpause 	= 1
+
 [State 200, 3]
 type = ChangeState
 triggerall = vel y >= 0
@@ -704,19 +711,19 @@ sparkxy 			= -30, -45
 hitsound 			= 5, 1
 guardsound 		= 6, 0
 ground.slidetime 	= 10
-ground.hittime  	= 14
+ground.hittime  	= 10
 air.hittime  		= 99
 down.hittime 		= 15
 ground.velocity 	= -8
-guard.ctrltime 	= 5
-guard.slidetime	= 5
+guard.ctrltime 	= 8
+guard.slidetime	= 8
 air.velocity 		= -6, 7.5
 envshake.time 		= 0
 fall				= 0
 air.fall 			= 1
 fall.yvelocity 	= 0
 ;=====================================
-air.type			= high
+air.type			= trip
 ground.type		= high
 ;=====================================
 envshake.time 		= 3
@@ -787,6 +794,13 @@ value = 0
 ignorehitpause = 1
 persistent = 1
 ;----------------------------------------------------+
+
+[State 0, Jump Cancel]
+type 		= MapSet
+trigger1 		= !time
+map 			= "landingrecovery"
+value 		= 1
+ignorehitpause 	= 1
 
 [State 200, 3]
 type = ChangeState
@@ -2133,7 +2147,7 @@ value 		= 0
 ignorehitpause 	= 1
 [State 0, Jump Cancel]
 type 		= MapSet
-trigger1 		= movecontact && animelemno(0) >= 11
+trigger1 		= movehitvar(frame) && animelemno(0) = 11
 map 			= "JC"
 value 		= 1
 ignorehitpause 	= 1

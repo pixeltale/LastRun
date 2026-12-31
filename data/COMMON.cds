@@ -498,6 +498,16 @@ name = "DEADZONE"
 command = b+c
 time = 3
 buffer.time = 2
+[Command]
+name = "DEADZONE"
+command = b, c
+time = 3
+buffer.time = 2
+[Command]
+name = "DEADZONE"
+command = c, b
+time = 3
+buffer.time = 2
 
 ;-| Throws |-----------------------------------------------
 [Command]
@@ -505,11 +515,29 @@ name = "Throw"
 command = a+b
 time = 3
 buffer.time = 5
+[Command]
+name = "Throw"
+command = a, b
+time = 3
+buffer.time = 5
+[Command]
+name = "Throw"
+command = b, a
+time = 3
+buffer.time = 5
 
 [Command]
 name = "throwtech"
 command = a+b
 time = 1
+[Command]
+name = "Throwtech"
+command = a, b
+time = 3
+[Command]
+name = "Throwtech"
+command = b, a
+time = 3
 
 ;====== DOUBLE TAP =========
 [Command]

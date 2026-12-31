@@ -33,7 +33,7 @@ ignorehitpause if !ishelper {
 
     if roundstate = 2{
         mapSet { map: "SLOW.TIME"; value: 25;}
-        MAPSET { map: "SLOW.VALID"; value: stateno = 770 && ClsnOverlap(clsn2, p2,ID, clsn1) && (time < 10 || map(MOVEDODGED));}
+        MAPSET { map: "SLOW.VALID"; value: stateno = 770 && ClsnOverlap(clsn2, p2,ID, clsn1) && (time < 10 || map(MOVEDODGED)) && enemy, stateno != 830;}
 
     }
 	if roundstate = 2 && map(SLOW.VALID) && movetype != H

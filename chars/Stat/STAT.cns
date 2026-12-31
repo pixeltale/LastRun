@@ -78,6 +78,8 @@ hop.height = 0.65
 superjump.height = -12.2
 roll.speed = 13
 roll.length = 12
+AIRTHROW.DISTX = 50
+AIRTHROW.DISTY = 30
 
 [Quotes]
 victory1 = "Hey, hey! Outta the way, you gloomy-looking bastard!"	;Eden
@@ -180,17 +182,16 @@ value = 0
 ctrl = 1
 
 [Statedef +1]
-
 [State -2, Lamb To Slaughter - Reset]
 type 		= MapSet
-trigger1 		= time = 0 || movecontact && movehitvar(overridden)
+trigger1 		= time = 0 || stateno = [40,55] || movecontact && movehitvar(overridden)
 map 			= "LS_ACancel"
 value 		= 0
 ignorehitpause 	= 1
 persistent		= 1
 [State -2, Lamb To Slaughter - Reset]
 type 		= MapSet
-trigger1 		= time = 0 || movecontact && movehitvar(overridden)
+trigger1 		= time = 0 || stateno = [40,55] || movecontact && movehitvar(overridden)
 map 			= "LS_BCancel"
 value 		= 0
 ignorehitpause 	= 1

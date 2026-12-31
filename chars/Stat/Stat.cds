@@ -19,6 +19,7 @@ trigger1 = map(LS_ACancel) && stateno != 1045
 value = 1030
 [State 1035, 8A - My High]
 type = ChangeState
+triggerall = stateno != [40, 55]
 triggerall = !map(LS_8A) && movetype != H
 triggerall = (command = "HOLD_A" || command = "A") && command = "holdup"
 trigger1 = map(LS_ACancel) && stateno != 1050

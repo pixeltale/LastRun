@@ -1084,20 +1084,20 @@ sprpriority = 2
 
 [State -2, P1 Value Set]
 type 		= MapSet
-trigger1 	= movehit && !map(ComboStateCheck)
+trigger1 	= movehit && !ComboCount
 map 		= "P1"
-value 		= 1
+value 		= 0.70
 ignorehitpause 	= 1
 [State -2, P2 Value Set]
 type 		= MapSet
-trigger1 		= movehit && map(ComboStateCheck)
+trigger1 		= movehit && ComboCount
 map 		= "P2"
 value 		= 0.50
 ignorehitpause 	= 1
 persistent = 0
 [State -2, P2 Accumulation - Scale]
 type 		= MapSet
-trigger1 		= movehit
+trigger1 	= movehitvar(frame)
 map 		= "Accumulation"
 value 		= Map(Accumulation) * map(P2)
 ignorehitpause 	= 1
@@ -1106,7 +1106,8 @@ persistent 		= 0
 [State 800, 1] ;Outside of Combos
 type = HitDef 
 p2facing = 1
-triggerall  = abs(p2dist x) <= abs(CONST(AIRTHROW.DISTX)) && abs(p2dist y) <= abs(CONST(AIRTHROW.DISTY))
+triggerall = !MoveContact && !MoveReversed
+triggerall  = (abs(p2dist x) - const(size.air.front)) <= abs(CONST(AIRTHROW.DISTX)) && abs(p2dist y) <= abs(CONST(AIRTHROW.DISTY))
 trigger1 = !combocount
 attr = A, NT
 hitflag = AF
@@ -1121,12 +1122,13 @@ p2stateno = 832       ;If hit, p2 changes to state 820 in KFM's cns
 forcestand = 1              ;Force p2 into falling down
 forcenofall = 1
 ground.velocity = 0,0
-snap = 50,0
+snap = 50,20
 air.velocity = 0,0
 [State 800, 1] ;Mid-Combo
 type = HitDef 
 p2facing = 1
-triggerall  = abs(p2dist x) <= abs(CONST(AIRTHROW.DISTX)) && abs(p2dist y) <= abs(CONST(AIRTHROW.DISTY))
+triggerall = !MoveContact && !MoveReversed
+triggerall  = (abs(p2dist x) - const(size.air.front)) <= abs(CONST(AIRTHROW.DISTX)) && abs(p2dist y) <= abs(CONST(AIRTHROW.DISTY))
 trigger1 = combocount
 attr = A, NT
 hitflag = AF
@@ -1141,7 +1143,7 @@ p2stateno = 832       ;If hit, p2 changes to state 820 in KFM's cns
 forcestand = 1              ;Force p2 into falling down
 forcenofall = 1
 ground.velocity = 0,0
-snap = 50,0
+snap = 50,20
 air.velocity = 0,0
 
 [State 0, PlaySnd] ;Throw Woosh
@@ -1158,7 +1160,7 @@ value = 803
 type = ChangeState
 trigger1 = animtime = 0 && movehit = 0
 value = 50
-ctrl = 1 
+ctrl = 0
 
 ;Throw - Hold In Place - Tech Window
 ;-----------------------------
@@ -1172,11 +1174,12 @@ velset = 0,0
 anim = 831
 sprpriority = 2
 
-[State -2, P1 Value Set]
+[State -2, Retribution - Air Evade Counter]
 type 		= MapAdd
-trigger1 	= movehit && enemy, prevstateno = 900
-map 		= "VoidGauge"
-value 		= 1000
+trigger1 	= !time && enemy, prevstateno = 770
+map 		= "Retribution"
+value 		= 333
+ignorehitpause 	= 1
 
 [State 0, VelSet]
 type = VelSet
@@ -1193,7 +1196,7 @@ value = 832
 type = TargetBind
 trigger1 = 1
 time = 1
-pos = 42,0
+pos = 50,60
 
 [State 0, ChangeState]
 type = ChangeState
@@ -1229,7 +1232,7 @@ player = 0,0
 [State 0, ChangeAnim2]
 type = ChangeAnim
 trigger1 = 1
-value = 5010
+value = 5030
 elem = 1
 
 [State 0, ChangeState]
@@ -1335,10 +1338,7 @@ sparkno 		= 3
 sparkxy 		= -5,-35
 hitsound   	= 5,3
 guardsound 	= 6,2
-ground.type 	= LOW
 air.type		= LOW
-ground.slidetime 	= 6
-ground.hittime  	= 20 - MAP(UntechDecay)
 air.hittime  	= 99
 down.hittime 	= 99
 ground.velocity 	= -4
@@ -1366,10 +1366,7 @@ sparkno 		= 3
 sparkxy 		= -5,-35
 hitsound   	= 5,3
 guardsound 	= 6,2
-ground.type 	= LOW
 air.type		= TRIP
-ground.slidetime 	= 6
-ground.hittime  	= 20 - MAP(UntechDecay)
 air.hittime  	= 99
 down.hittime 	= 99
 ground.velocity 	= -4
@@ -2349,6 +2346,7 @@ velset = vel x, vel y
 [State - Evade - Dodge Check]
 type = MapSet
 triggerall  = movetype != H
+triggerall = enemy, stateno != 830
 trigger1 = ClsnOverlap(clsn2, p2,ID, clsn1)
 map = "MOVEDODGED"
 value = 1
@@ -2362,19 +2360,19 @@ trigger1 = time < 10
 time = 1
 add = cond(128 - time*8 >= 0, 128 - time*8, 0),cond(128 - time*8 >= 0, 128 - time*8, 0),cond(128 - time*8 >= 0, 128 - time*8, 0)
 [State 0, NotHitBy]
-type = NotHitBy
+type = HitBy
 triggerall = prevstateno != [200, 3000)
 triggerall = !ClsnOverlap(clsn2, p2,ID, clsn1)
 trigger1 = time < 10
-value = SCA
+value = SCA, AT
 time = 2
 ignorehitpause = 1
 persistent = 1
 [State 0, NotHitBy]
-type = NotHitBy
+type = HitBy
 triggerall = prevstateno != [200, 3000)
 trigger1 = map(MOVEDODGED)
-value = SCA
+value = SCA, AT
 time = 5
 ignorehitpause = 1
 persistent = 1
@@ -2479,7 +2477,7 @@ value = 1
 
 [State 0, MapSet] 
 type = MapSet
-trigger1 = !time && !combocount
+trigger1 = !time && !combocount && !map(MoveDodged)
 map = "LandingRecovery"
 value = 1
 
@@ -2671,7 +2669,7 @@ value = 0
 ctrl = 1
 
 ;---------------------------------------------------------------------------
-;Red Guard (Air)
+;Air Parry Attempt
 [Statedef 910]
 type    = A
 movetype= I
@@ -2692,10 +2690,10 @@ sinadd = -80,-80,-8,1
 invertall = 0
 color = 0
 
-[State -1, Standing Parry]
+[State -1, Air Parry]
 type = HitOverRide
 trigger1 = !time
-attr = SCA,NA,SA,HA,NP,SP,HP
+attr = SCA, AA, AP
 stateno = 915
 slot = 0
 time = 8
@@ -5924,15 +5922,11 @@ trigger1 = ctrl && !map(LandingRecovery)
 trigger2 = stateno = 120
 ignorehitpause = 1
 
-
 [State -1, Grab] ;Throw Command
 type = ChangeState
-value = 800
+value = 800 + 30 * statetype = A
 trigger1 = command = "Throw"
-trigger1 = statetype != A
-trigger1 = ctrl || (stateno = [200,230] && time < 3) && prevstateno != [200, 430]
-
-
+trigger1 = ctrl || ((stateno = [200,230] && time < 3) && prevstateno != [200, 430]) || stateno = [600, 699] && time < 3 && prevstateno != [600,699]
 
 
 ;===========================================================================

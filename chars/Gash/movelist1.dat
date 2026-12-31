@@ -19,13 +19,13 @@ CUT SPACE: DICER_EX_AIROK						_QDF^A/^B/^C
    C Version is fastest and 2 hits.</>
 Reckless Assault_EX_AIROK							_HCB^A/^B/^C
    <#bbbbbb>A flying knee with a followup that knocks down.</>
-   _!Knockdown								(After any Version) ^A/^B/^C
+   _!Knockdown								(After any Version) _D_+^A/^B/^C
 Loiter Shot_EX								_QDB^A/^B/^C
    <#bbbbbb>A series of kick attacks.
    A version is a quick, safe on block knee.
    B Version lunges across the screen at high speed. [R]
    EX is an extremely fast restand.</>
-   _!Knockdown								(After A Version) ^A/^B/^C
+   _!Knockdown								(After A Version) _D_+^A/^B/^C
 Striking Vipers								_HCF^A/^B/^C
    <#bbbbbb>Gash enters a stance with his Chain. Followups to
    the stance are empowered [E] by charging the chain.

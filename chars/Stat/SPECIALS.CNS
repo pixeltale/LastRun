@@ -3239,6 +3239,7 @@ trigger1 = enemy, gethitvar(chainid) = 5255
 value = ,NA,SA,NP,SP,NT,ST
 time = 99
 redirectid = P2, id
+ignorehitpause = 1
 
 [State 0, Explod]
 type = Explod

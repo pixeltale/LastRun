@@ -184,14 +184,14 @@ ctrl = 1
 [Statedef +1]
 [State -2, Lamb To Slaughter - Reset]
 type 		= MapSet
-trigger1 		= time = 0 || stateno = [40,55] || movecontact && movehitvar(overridden)
+trigger1 		= time = 0 || stateno = [40,55] || stateno >= 3000 || movecontact && movehitvar(overridden)
 map 			= "LS_ACancel"
 value 		= 0
 ignorehitpause 	= 1
 persistent		= 1
 [State -2, Lamb To Slaughter - Reset]
 type 		= MapSet
-trigger1 		= time = 0 || stateno = [40,55] || movecontact && movehitvar(overridden)
+trigger1 		= time = 0 || stateno = [40,55] || stateno >= 3000 || movecontact && movehitvar(overridden)
 map 			= "LS_BCancel"
 value 		= 0
 ignorehitpause 	= 1

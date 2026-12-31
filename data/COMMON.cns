@@ -240,9 +240,31 @@ y = const(velocity.jump.y)
 [State 40, 4];FWD Hop
 type = VelSet
 triggerall = sysvar(3) = 1
-triggerall = sysvar(1) = 1
+triggerall = sysvar(1) = 1 && facing = 1
 trigger1 = animtime = 0
 x = cond(prevstateno = 100, (vel x * 0.5) + const(velocity.runjump.fwd.x), (vel x * 0.5) + const(velocity.jump.fwd.x))
+y = const(velocity.jump.y) * const(hop.height)
+[State 40, 4];FWD Hop
+type = VelSet
+triggerall = sysvar(3) = 1
+triggerall = sysvar(1) = 1 && facing = -1
+trigger1 = animtime = 0
+x = cond(prevstateno = 100, (vel x * 0.5) + const(velocity.runjump.back.x), (vel x * 0.5) + const(velocity.jump.back.x))
+y = const(velocity.jump.y) * const(hop.height)
+
+[State 40, 4] ;Backward Hop
+type = VelSet
+triggerall = sysvar(3) = 1
+triggerall = sysvar(1) = -1 && facing = -1
+trigger1 = animtime = 0
+x = cond(prevstateno = [100, 101], const(velocity.runjump.fwd.x), const(velocity.jump.fwd.x))
+y = const(velocity.jump.y) * const(hop.height)
+[State 40, 4] ;Backward Hop
+type = VelSet
+triggerall = sysvar(3) = 1
+triggerall = sysvar(1) = -1 && facing = 1
+trigger1 = animtime = 0
+x = cond(prevstateno = [100, 101], const(velocity.runjump.back.x), const(velocity.jump.back.x))
 y = const(velocity.jump.y) * const(hop.height)
 
 [State 40, 4] ;Neutral Hop
@@ -253,13 +275,6 @@ trigger1 = animtime = 0
 x = const(velocity.jump.neu.x)
 y = const(velocity.jump.y) * const(hop.height)
 
-[State 40, 4] ;Backward Hop
-type = VelSet
-triggerall = sysvar(3) = 1
-triggerall = sysvar(1) = -1
-trigger1 = animtime = 0
-x = cond(prevstateno = [100, 101], const(velocity.runjump.back.x), const(velocity.jump.back.x))
-y = const(velocity.jump.y) * const(hop.height)
 
 [State 40, 6]
 type = ChangeState

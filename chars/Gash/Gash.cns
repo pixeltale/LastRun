@@ -79,7 +79,7 @@ superjump.height = -11.5
 roll.speed = 10
 roll.length = 8
 AIRTHROW.DISTX = 55
-AIRTHROW.DISTY = 35
+AIRTHROW.DISTY = 45
 
 [Quotes]
 victory1 = "I might have gone a bit overboard..." ;EDEN

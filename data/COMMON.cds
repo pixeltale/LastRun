@@ -705,7 +705,7 @@ command = ~D, $B, $F, $U, b
 time = 20
 [Command]
 name = "EVA_C"
-command = ~D, $B, $F, $U, b
+command = ~D, $B, $F, $U, c
 time = 20
 [Command]
 name = "[4]648A"

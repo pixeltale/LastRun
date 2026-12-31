@@ -84,7 +84,7 @@ AIRTHROW.DISTY = 45
 [Quotes]
 victory1 = "Let's face it...you could never be me."
 victory2 = "An Idiot through and through." ;GASH
-victory3 = "Is there a brain in that skull of yours? Or are you just going to continue to flail at me." ;STAT
+victory3 = "Stop throwing yourself at people without a plan. You'll just get killed." ;STAT
 
 ;---------------------------------------------------------------------------
 ; Variable usage:

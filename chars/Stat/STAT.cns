@@ -79,7 +79,7 @@ superjump.height = -12.2
 roll.speed = 13
 roll.length = 12
 AIRTHROW.DISTX = 50
-AIRTHROW.DISTY = 30
+AIRTHROW.DISTY = 40
 
 [Quotes]
 victory1 = "Hey, hey! Outta the way, you gloomy-looking bastard!"	;Eden

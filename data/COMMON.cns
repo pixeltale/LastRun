@@ -4226,19 +4226,11 @@ y = gethitvar(yvel)
 [State 5221, Gravity]
 type = VelAdd
 trigger1 = 1
-y = .45
-
-[State 5221, No scroll]
-type = ScreenBound
-triggerall = Pos y < -15
-trigger1 = BackEdgeBodyDist < 65
-trigger2 = FrontEdgeBodyDist < 65
-value = 1
-movecamera = 0,1
+y = .35
 
 [State 5221, Hit wall]
 type = SelfState
-triggerall = Pos y < -15
+triggerall = Pos y < -10
 trigger1 = BackEdgeBodyDist <= 20
 trigger2 = FrontEdgeBodyDist <= 20
 value = 5222

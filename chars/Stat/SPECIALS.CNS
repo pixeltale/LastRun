@@ -1103,6 +1103,11 @@ facep2 		= 1
 poweradd 		= 0
 sprpriority 	= 2
 
+[State 0, PosSet]
+type = PosSet
+trigger1 = !time
+y = 0
+
 [State -2, P1 Value Set]
 type 		= MapSet
 trigger1 		= movehit && !map(ComboStateCheck)
@@ -1206,6 +1211,11 @@ anim 		= 1035
 facep2 		= 1
 poweradd 		= 0
 sprpriority 	= 2
+
+[State 0, PosSet]
+type = PosSet
+trigger1 = !time
+y = 0
 
 [State -2, P1 Value Set]
 type 		= MapSet
@@ -1347,6 +1357,11 @@ anim 		= 1040
 facep2 		= 1
 poweradd 		= 0
 sprpriority 	= 2
+
+[State 0, PosSet]
+type = PosSet
+trigger1 = !time
+y = 0
 
 [State -2, P1 Value Set]
 type 		= MapSet
@@ -1708,6 +1723,10 @@ envshake.freq 			= 20
 envshake.ampl 			= 2
 envshake.phase 		= 0.5
 
+[State 0, PosSet]
+type = PosSet
+trigger1 = !time
+y = 0
 [State 0, PosAdd]
 type = PosAdd
 trigger1 = animelemno(0) = [1, 2]
@@ -1741,7 +1760,7 @@ ignorehitpause 	= 1
 
 [State 200, 3]
 type = ChangeState
-trigger1 = AnimTime = 0 && pos y >= 0
+trigger1 = AnimTime = 0
 value = 0
 ctrl = 1
 

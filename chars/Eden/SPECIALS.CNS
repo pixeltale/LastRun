@@ -3146,19 +3146,6 @@ facep2 		= 0
 poweradd 		= 0
 sprpriority 	= 10
 
-[State -2, P1 Value Set]
-type 		= MapSet
-trigger1 		= !time
-map 			= "ArsonCheck"
-value 		= 0
-ignorehitpause 	= 1
-[State -2, P1 Value Set]
-type 		= MapSet
-trigger1 		= (root, map(ARSON)) > 0
-map 			= "ArsonCheck"
-value 		= 1
-ignorehitpause 	= 1
-
 [State 0, VelAdd]
 type = VelAdd
 trigger1 = 1

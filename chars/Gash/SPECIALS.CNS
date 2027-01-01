@@ -3906,6 +3906,27 @@ facep2 		= 0
 poweradd 		= 0
 sprpriority 	= 10
 
+[State -2, P1 Value Set]
+type 		= RootMapSet
+trigger1 		= movehit && root, map(ComboStateCheck) = 0
+map 			= "P1"
+value 		= 0.90
+ignorehitpause 	= 1
+[State -2, P2 Value Set]
+type 		= RootMapSet
+trigger1 		= movehit && root, map(ComboStateCheck)
+map 			= "P2"
+value 		= 0.90	;85% DMG For next hit
+ignorehitpause 	= 1
+persistent = 0
+[State -2, P2 Accumulation - Scale]
+type 		= RootMapSet
+trigger1 		= movehit
+map 			= "Accumulation"
+value 		= Root, Map(Accumulation) * Root, map(P2)
+ignorehitpause 	= 1
+persistent 		= 0
+
 [State 200, 1]
 type = HitDef 
 trigger1 	= !MoveContact && !MoveReversed
@@ -4183,6 +4204,27 @@ anim 		= 3205
 facep2 		= 0
 poweradd 		= 0
 sprpriority 	= 10
+
+[State -2, P1 Value Set]
+type 		= RootMapSet
+trigger1 		= movehit && root, map(ComboStateCheck) = 0
+map 			= "P1"
+value 		= 0.80
+ignorehitpause 	= 1
+[State -2, P2 Value Set]
+type 		= RootMapSet
+trigger1 		= movehit && root, map(ComboStateCheck)
+map 			= "P2"
+value 		= 0.80	;85% DMG For next hit
+ignorehitpause 	= 1
+persistent = 0
+[State -2, P2 Accumulation - Scale]
+type 		= RootMapSet
+trigger1 		= movehit
+map 			= "Accumulation"
+value 		= Root, Map(Accumulation) * Root, map(P2)
+ignorehitpause 	= 1
+persistent 		= 0
 
 [State 0, ChangeAnim]
 type = ChangeAnim
@@ -4490,6 +4532,27 @@ anim 		= 3300
 facep2 		= 1
 poweradd 		= -1000 + 1000 * (map(Termina.Time) > 1)
 
+[State -2, P1 Value Set]
+type 		= MapSet
+trigger1 		= movehit && map(ComboStateCheck) = 0
+map 			= "P1"
+value 		= 0.80
+ignorehitpause 	= 1
+[State -2, P2 Value Set]
+type 		= MapSet
+trigger1 		= movehit && combocount > 3
+map 			= "P2"
+value 		= 0.80	;85% DMG For next hit
+ignorehitpause 	= 1
+persistent = 0
+[State -2, P2 Accumulation - Scale]
+type 		= MapSet
+trigger1 		= movehit
+map 			= "Accumulation"
+value 		= Map(Accumulation) * map(P2)
+ignorehitpause 	= 1
+persistent 		= 0
+
 [State 0, MapSet] ;Set to 1 When done during termina
 type = MapSet
 trigger1 = map(TERMINA.ACTIVE)
@@ -4762,6 +4825,27 @@ anim 		= 1030
 facep2 		= 1
 poweradd 		= 0
 sprpriority 	= 2
+
+[State -2, P1 Value Set]
+type 		= MapSet
+trigger1 		= movehit && map(ComboStateCheck) = 0
+map 			= "P1"
+value 		= 0.80
+ignorehitpause 	= 1
+[State -2, P2 Value Set]
+type 		= MapSet
+trigger1 		= movehit && map(ComboStateCheck)
+map 			= "P2"
+value 		= 0.80	;85% DMG For next hit
+ignorehitpause 	= 1
+persistent = 0
+[State -2, P2 Accumulation - Scale]
+type 		= MapSet
+trigger1 		= movehit
+map 			= "Accumulation"
+value 		= Map(Accumulation) * map(P2)
+ignorehitpause 	= 1
+persistent 		= 0
 
 [State 0, EVAEnd]
 type 		= MapSet

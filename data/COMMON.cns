@@ -198,6 +198,8 @@ trigger1 		= sysvar(1) = 0
 map 			= "NeutralJump"
 value 		= 1
 
+
+
 [State 40, 4];Right Jump
 type = VelSet
 triggerall = sysvar(3) = 0
@@ -235,6 +237,7 @@ triggerall = sysvar(1) = 0
 trigger1 = animtime = 0
 x = const(velocity.jump.neu.x)
 y = const(velocity.jump.y)
+
 
 
 [State 40, 4];FWD Hop

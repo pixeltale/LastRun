@@ -44,7 +44,7 @@ time = 1
 buffer.time = 1
 [Command]
 name = "2C"
-command = /D+c
+command = /$D+c
 time = 1
 buffer.time = 1
 [Command]
@@ -340,12 +340,14 @@ buffer.time = 0
 
 [Command]
 name = "HOLD_LEFT" ; Raw hold forward (REQUIRED for command buffering)
-command = /L
+command = /$L
 time = 1
+buffer.time = 0
 [Command]
 name = "HOLD_RIGHT" ; Raw hold forward (REQUIRED for command buffering)
-command = /R
+command = /$R
 time = 1
+buffer.time = 0
 [Command]
 name = "holdfwd_r" ; Raw hold forward (REQUIRED for command buffering)
 command = /F

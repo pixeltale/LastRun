@@ -362,13 +362,21 @@ trigger2 = (stateno = 200 || stateno = 400) && movecontact
 ;trigger1 = ctrl
 ;trigger2 = (stateno = [200,210] || stateno = [400,410]) && movecontact
 
+;2C
+[State -1, Crouching Heavy]
+type = ChangeState
+value = 420
+triggerall = command = "2C"
+triggerall = statetype != A
+trigger1 = ctrl
+trigger2 = (stateno = [200,210] || stateno = [400,410]) && movecontact
+
 ;5C (Far)
 [State -1, Standing Heavy]
 type = ChangeState
 value = 225
 ;triggerall = p2BodyDist X > 25
 triggerall = command = "C"
-triggerall = command != "holddown"
 triggerall = statetype != A
 trigger1 = ctrl
 trigger2 = (stateno = [200,210] || stateno = [400,410]) && movecontact
@@ -404,15 +412,7 @@ trigger1 = ctrl
 trigger2 = (stateno = 200 || stateno = 400) && movecontact
 
 ;---------------------------------------------------------------------------
-;2C
-[State -1, Crouching Heavy]
-type = ChangeState
-value = 420
-triggerall = command = "C"
-triggerall = command = "holddown"
-triggerall = statetype != A
-trigger1 = ctrl
-trigger2 = (stateno = [200,210] || stateno = [400,410]) && movecontact
+
 
 ;---------------------------------------------------------------------------
 ;j.A

@@ -43,6 +43,11 @@ command = c
 time = 1
 buffer.time = 1
 [Command]
+name = "2C"
+command = /D+c
+time = 1
+buffer.time = 1
+[Command]
 name = "BUFFERC"
 command = c
 time = 1

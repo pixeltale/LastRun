@@ -1642,6 +1642,13 @@ facing = 1
 keyctrl = 0
 ownpal = 0
 
+[State 0, MapSet] 
+type = MapSet
+trigger1 = 1
+map = "PunishCheck"
+value = 1
+redirectid = P2, ID
+
 [State 200, 3]
 type = ChangeState
 trigger1 = AnimTime = 0
@@ -3140,6 +3147,13 @@ facing = 1
 keyctrl = 0
 ownpal = 0
 ignorehitpause = 1
+
+[State 0, MapSet] 
+type = MapSet
+trigger1 = 1
+map = "PunishCheck"
+value = 1
+redirectid = P2, ID
 
 [State 0, ChangeState]
 type = ChangeState

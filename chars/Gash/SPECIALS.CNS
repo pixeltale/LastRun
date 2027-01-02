@@ -1641,6 +1641,7 @@ air.cornerpush.veloff	= 0
 getpower 		= 100 * map(P4)
 p2stateno 	= 5220
 p2getp1state 	= 0
+missonoverride	= 0
 id = 1
 
 [State -2, Wallbounce Type Set]
@@ -2059,6 +2060,13 @@ postype = P1    ;P2, Front, Back, Left, Right
 facing = 1
 keyctrl = 0
 ownpal = 0
+
+[State 0, MapSet] 
+type = MapSet
+trigger1 = 1
+map = "PunishCheck"
+value = 1
+redirectid = P2, ID
 
 [State 200, 3]
 type = ChangeState
@@ -3882,6 +3890,13 @@ facing = 1
 keyctrl = 0
 ownpal = 0
 
+[State 0, MapSet] 
+type = MapSet
+trigger1 = 1
+map = "PunishCheck"
+value = 1
+redirectid = P2, ID
+
 [State 0, AssertSpecial]
 type = AssertSpecial
 trigger1 = helper(3005), HitPauseTime
@@ -4179,6 +4194,13 @@ postype = P1
 facing = 1
 keyctrl = 0
 ownpal = 0
+
+[State 0, MapSet] 
+type = MapSet
+trigger1 = 1
+map = "PunishCheck"
+value = 1
+redirectid = P2, ID
 
 [State 0, AssertSpecial]
 type = AssertSpecial

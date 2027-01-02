@@ -1612,7 +1612,7 @@ hitonce = 1
 attr = S, SA
 damage = 100 * map(P4), 30
 hitflag = MAFD
-guardflag = MAF
+guardflag = M
 pausetime 	= 8,8 + 4 * (enemy, movetype = A)
 sparkno 		= 3
 sparkxy 		= -10,-45
@@ -1624,7 +1624,7 @@ animtype 		= medium
 ground.slidetime 	= 14
 ground.hittime  	= 999
 ground.velocity 	= -20,-11
-air.velocity 		= -20,-10 / map(JuggleScale)
+air.velocity 		= -20,-9 / map(JuggleScale)
 air.hittime 		= 999
 fall 			= 1
 fall.yvelocity 	= 0

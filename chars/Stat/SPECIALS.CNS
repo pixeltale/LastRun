@@ -549,8 +549,8 @@ sparkno 			= 0
 sparkxy 			= -30, -45
 hitsound 			= 5, 1
 guardsound 		= 6, 0
-ground.slidetime 	= 8
-ground.hittime  	= 8
+ground.slidetime 	= 10
+ground.hittime  	= 10
 air.hittime  		= 99
 down.hittime 		= 15
 ground.velocity 	= -7
@@ -710,8 +710,8 @@ sparkno 			= 0
 sparkxy 			= -30, -45
 hitsound 			= 5, 1
 guardsound 		= 6, 0
-ground.slidetime 	= 10
-ground.hittime  	= 10
+ground.slidetime 	= 12
+ground.hittime  	= 12
 air.hittime  		= 99
 down.hittime 		= 15
 ground.velocity 	= -8
@@ -1927,13 +1927,62 @@ ignorehitpause = 1
 
 [State 0, JORMUNGANDR DEFAULT HITDEF]
 type 				= HitDef
+triggerall			= statetype != A
 trigger1 				= !movecontact && !movereversed
 ;===============================
 damage 				= 100 * map(P4)
 pausetime 			= 14,14 + 4 * (movecountered)
 getpower 				= 100 * map(P4)
 ;===============================
-attr 				= S,NA
+attr 				= S,SA
+hitflag 				= MAF
+guardflag 			= M
+animtype 				= Light
+air.animtype 			= Light
+ground.TYPE 			= high
+air.TYPE 				= TRIP
+fall.yvelocity 		= 0
+;===============================
+sparkno 				= 2
+sparkxy 				= -p2dist x * 0.25, -100
+hitsound 				= 5,2
+guardsound 			= 6,0
+;===============================
+ground.hittime  			= 26
+ground.slidetime			= 26
+ground.velocity 			= -4
+air.hittime  			= 60
+air.velocity 			= -14,-4
+down.velocity 			= -1,-5
+down.hittime 			= 60
+;===============================
+guard.ctrltime 		= 18
+guard.slidetime 		= 18
+guard.velocity 		= -10
+airguard.velocity 		= -2,-1
+;===============================
+ground.cornerpush.veloff	= -5
+air.cornerpush.veloff 	= -5
+down.cornerpush.veloff 	= -4
+guard.cornerpush.veloff 	= -4
+;===============================
+fall 				= 0
+air.fall 				= 1
+;===============================
+envshake.time 			= 15
+envshake.freq 			= 15
+envshake.ampl 			= 4
+envshake.phase 		= 0.5
+[State 0, JORMUNGANDR DEFAULT HITDEF]
+type 				= HitDef
+triggerall			= statetype = A
+trigger1 				= !movecontact && !movereversed
+;===============================
+damage 				= 100 * map(P4)
+pausetime 			= 14,14 + 4 * (movecountered)
+getpower 				= 100 * map(P4)
+;===============================
+attr 				= S,SA
 hitflag 				= MAF
 guardflag 			= M
 animtype 				= Light

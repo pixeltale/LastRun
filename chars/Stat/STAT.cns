@@ -184,34 +184,18 @@ ctrl = 1
 [Statedef +1]
 [State -2, Lamb To Slaughter - Reset]
 type 		= MapSet
-trigger1 		= time = 0 || stateno = [40,55] || stateno >= 3000 || movecontact && movehitvar(overridden)
+trigger1 		= !animtime || stateno = [40,55] || stateno >= 3000 || movecontact && movehitvar(overridden)
 map 			= "LS_ACancel"
 value 		= 0
 ignorehitpause 	= 1
 persistent		= 1
 [State -2, Lamb To Slaughter - Reset]
 type 		= MapSet
-trigger1 		= time = 0 || stateno = [40,55] || stateno >= 3000 || movecontact && movehitvar(overridden)
+trigger1 		= !animtime || stateno = [40,55] || stateno >= 3000 || movecontact && movehitvar(overridden)
 map 			= "LS_BCancel"
 value 		= 0
 ignorehitpause 	= 1
 persistent		= 1
-
-[Statedef -2]
-
-[State -2, Stardash Failsafe Set]
-type 		= MapSet
-trigger1 		= !numhelper(2105)
-map 			= "StarDash"
-value 		= 0
-ignorehitpause 	= 1
-
-[State -2, Fatal Attraction Tick Down]
-type 		= MapSet
-trigger1 		= map(Attraction) > 0 && combocount = 0
-map 			= "Attraction"
-value 		= 0
-ignorehitpause 	= 1
 
 [State -2, Lamb To Slaughter - Limiter Reset]
 type 		= MapSet
@@ -249,6 +233,24 @@ trigger1 		= ctrl = 1
 map 			= "LS_2B"
 value 		= 0
 ignorehitpause = 1
+
+[Statedef -2]
+
+[State -2, Stardash Failsafe Set]
+type 		= MapSet
+trigger1 		= !numhelper(2105)
+map 			= "StarDash"
+value 		= 0
+ignorehitpause 	= 1
+
+[State -2, Fatal Attraction Tick Down]
+type 		= MapSet
+trigger1 		= map(Attraction) > 0 && combocount = 0
+map 			= "Attraction"
+value 		= 0
+ignorehitpause 	= 1
+
+
 
 [State 0, DisplayToClipboard]
 type = DisplayToClipboard

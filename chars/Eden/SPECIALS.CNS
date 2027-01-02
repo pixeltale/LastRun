@@ -160,6 +160,11 @@ type = AssertSpecial
 trigger1 = 1
 flag = projtypecollision
 
+[State 0, StateTypeSet]
+type = StateTypeSet
+trigger1 = P2dist x < 0
+movetype = I
+
 
 [State 200, 3]
 type = Changestate
@@ -249,6 +254,11 @@ attr = SCA,NP,SP,HP
 slot = 0
 stateno = 1007
 time = 10
+
+[State 0, StateTypeSet]
+type = StateTypeSet
+trigger1 = P2dist x < 0
+movetype = I
 
 [State 200, 3]
 type = Changestate
@@ -1174,6 +1184,10 @@ envshake.ampl 		= 2
 envshake.phase 	= 1
 getpower 			= 0
 
+[State 0, StateTypeSet]
+type = StateTypeSet
+trigger1 = P2dist x < 0
+movetype = I
 
 [State 0, VarSet]
 type = VarSet
